@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parohia «Sfântul Ierarh Nicolae» – propunere v0.7</title>
+<style>
+@font-face{font-family:"EB Garamond";src:url(fonts/EBGaramond-400-latin.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(fonts/EBGaramond-400-latin-ext.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF,U+2020,U+20A0-20C0,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"EB Garamond";src:url(fonts/EBGaramond-600-latin.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(fonts/EBGaramond-600-latin-ext.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF,U+2020,U+20A0-20C0,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"EB Garamond";src:url(fonts/EBGaramond-500i-latin.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(fonts/EBGaramond-500i-latin-ext.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap;unicode-range:U+0100-024F,U+1E00-1EFF,U+2020,U+20A0-20C0,U+2C60-2C7F,U+A720-A7FF}
+
+/* Paleta: fildeș cald, lapis stins, aur mat, cinabru domol. Saturație mică, contrast de citire peste 7:1 la text. */
+:root{
+  --fond:#f6f1e7; --fond-2:#efe7d8; --hartie:#fbf8f2;
+  --text:#2a2724; --text-2:#5d564c;
+  --lapis:#2e4468; --lapis-adanc:#1f2f4b;
+  --aur:#a8874f; --aur-pal:#d9c39a;
+  --cinabru:#8e0e22; --cinabru-adanc:#6e0a1a;
+  --sticla:rgba(251,248,242,.62); --sticla-margine:rgba(168,135,79,.28);
+  --raza:22px; --arc:999px 999px 22px 22px;
+  --scala:1;
+}
+html.mare{--scala:1.15} html.foarte-mare{--scala:1.3}
+html.contrast{--cinabru-adanc:#5a0010;--fond:#fff;--fond-2:#fff;--hartie:#fff;--text:#000;--text-2:#1a1a1a;--lapis:#0b1f45;--aur:#6b4f16;--cinabru:#7a1d10;--sticla:#fff;--sticla-margine:#000}
+*{box-sizing:border-box}
+html{font-size:calc(clamp(17px, 15.5px + .35vw, 20px) * var(--scala));scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;color:var(--text);background:var(--fond);font-family:system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.7;
+  /* model bizantin foarte discret: cruci mici aurii, abia vizibile */
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M34 26h4v8h8v4h-8v8h-4v-8h-8v-4h8z' fill='%23a8874f' fill-opacity='.07'/%3E%3C/svg%3E");}
+img{max-width:100%;display:block}
+a{color:var(--lapis);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--aur);outline-offset:4px;border-radius:8px}
+.sari{position:absolute;left:-999px;top:10px;z-index:99;background:var(--lapis);color:#fff;padding:.6rem 1rem;border-radius:12px}
+.sari:focus{left:10px}
+.cont{width:min(1160px, 100% - 2*clamp(18px, 5vw, 48px));margin-inline:auto}
+h1,h2,h3{font-family:"EB Garamond",Georgia,serif;font-weight:400;color:var(--lapis-adanc);line-height:1.15;margin:0}
+h1{font-size:clamp(2.4rem, 1.6rem + 3.2vw, 4.4rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.9rem, 1.4rem + 1.6vw, 2.8rem)}
+h3{font-size:1.35rem;font-weight:600}
+p{margin:0}
+.mic{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--aur);font-weight:600}
+.lead{font-size:1.15rem;color:var(--text-2);max-width:38ch}
+/* despărțitor bizantin: linie dublă aurie cu romb */
+.desp{display:flex;align-items:center;gap:14px;color:var(--aur);margin:.9rem 0}
+.desp::before,.desp::after{content:"";height:5px;flex:0 0 56px;border-top:1px solid currentColor;border-bottom:1px solid currentColor}
+.desp span{width:8px;height:8px;transform:rotate(45deg);border:1px solid currentColor}
+.centrat{text-align:center}.centrat .desp{justify-content:center}.centrat .lead{margin-inline:auto}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:50px;padding:.7rem 1.5rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;border:1px solid transparent;transition:background .2s,color .2s,border-color .2s}
+.btn-plin{background:var(--lapis);color:#fff}
+.btn-plin:hover{background:var(--lapis-adanc)}
+.btn-linie{border-color:var(--aur);color:var(--lapis-adanc)}
+.btn-linie:hover{background:var(--hartie)}
+
+/* sticla: semi-transparent, cu rezervă opacă unde nu există blur */
+.sticla{background:var(--sticla);border:1px solid var(--sticla-margine);border-radius:var(--raza)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.sticla{-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.sticla{background:var(--hartie)}}
+
+/* antet */
+header{position:sticky;top:0;z-index:30;background:var(--fond);background:color-mix(in srgb, var(--fond) 90%, transparent);border-bottom:1px solid var(--sticla-margine)}
+header .cont{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:76px}
+.sigla{display:flex;gap:.75rem;align-items:center;text-decoration:none;min-width:0}
+.sigla svg{flex:0 0 auto}
+.sigla b{font-family:"EB Garamond",serif;font-weight:600;font-size:1.2rem;color:var(--lapis-adanc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav ul{display:flex;gap:clamp(.6rem,1.6vw,1.8rem);list-style:none;margin:0;padding:0;align-items:center}
+nav a{text-decoration:none;color:var(--text);font-size:.92rem;padding:.4rem 0;border-bottom:1px solid transparent}
+nav a:hover{border-color:var(--aur)}
+.unelte{display:flex;gap:.5rem;align-items:center}
+.icbtn{display:inline-grid;place-items:center;padding:0;min-width:46px;min-height:46px;border-radius:999px;border:1px solid var(--sticla-margine);background:transparent;color:var(--lapis-adanc);font:600 .95rem/1 "EB Garamond",serif;cursor:pointer}
+.meniu-tel{display:none}
+.panou-a{position:absolute;right:max(18px, calc((100% - 1160px)/2));top:70px;padding:1rem 1.1rem;display:none;gap:.6rem;flex-direction:column;min-width:240px;box-shadow:0 18px 40px rgba(31,47,75,.12)}
+.panou-a.deschis{display:flex}
+.panou-a .rand{display:flex;gap:.4rem}
+.panou-a button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--sticla-margine);background:var(--hartie);color:var(--text);cursor:pointer;font-size:.9rem}
+.panou-a button[aria-pressed=true]{background:var(--lapis);color:#fff;border-color:var(--lapis)}
+
+/* hero */
+.hero{padding:clamp(2rem, 4vw, 4rem) 0 clamp(2.6rem, 5vw, 5rem)}
+.hero .cont{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--cinabru)}
+.hero .lead{margin:1.4rem 0 2.2rem}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.arc{position:relative}
+.arc .poza{aspect-ratio:4/5;border-radius:var(--arc);overflow:hidden;background:url(img/biserica.jpg) 62% center/cover;box-shadow:0 30px 60px rgba(31,47,75,.14)}
+.arc::before{content:"";position:absolute;inset:-14px -14px auto -14px;bottom:30%;border:1px solid var(--aur-pal);border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none}
+.azi{position:absolute;left:clamp(-48px,-3vw,-12px);bottom:clamp(18px,4vw,40px);width:min(330px, 88%);padding:1.3rem 1.4rem}
+.azi .mic{color:var(--cinabru);letter-spacing:.12em}
+.azi h3{font-weight:400;font-size:1.35rem;margin:.35rem 0 .2rem}
+.azi p{font-size:.88rem;color:var(--text-2)}
+.azi .ora{display:flex;align-items:baseline;gap:.6rem;margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--sticla-margine)}
+.azi .ora b{font-family:"EB Garamond",serif;font-weight:400;font-size:2rem;color:var(--lapis-adanc);line-height:1}
+
+section{padding:clamp(2.6rem, 4.5vw, 4.8rem) 0}
+.alt{background:var(--fond-2);background:color-mix(in srgb, var(--fond-2) 70%, transparent)}
+
+/* trei uși */
+.usi{display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 260px), 1fr));gap:clamp(1rem,2.5vw,2rem);margin-top:2rem}
+.usa{padding:2.2rem 1.8rem 2rem;text-decoration:none;color:var(--text);border-radius:160px 160px var(--raza) var(--raza);text-align:center;transition:transform .25s}
+.usa:hover{transform:translateY(-4px)}
+.usa .simb{width:54px;height:54px;margin:0 auto 1.1rem;border-radius:50%;display:grid;place-items:center;border:1px solid var(--aur-pal);color:var(--aur)}
+.usa h3{margin-bottom:.5rem}
+.usa p{color:var(--text-2);font-size:.95rem}
+
+/* program */
+.program{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.zile{list-style:none;margin:0;padding:0}
+.zile li{display:grid;grid-template-columns:minmax(120px,.9fr) 1.6fr;gap:1rem;padding:1.15rem 0;border-bottom:1px solid var(--sticla-margine)}
+.zile li:first-child{border-top:1px solid var(--sticla-margine)}
+.zile .zi{font-family:"EB Garamond",serif;font-size:1.15rem;color:var(--lapis-adanc)}
+.zile .zi small{display:block;font-family:system-ui,sans-serif;font-size:.78rem;color:var(--text-2);letter-spacing:.04em}
+.zile .sl{display:flex;flex-direction:column;gap:.25rem}
+.zile .sl span b{font-family:"EB Garamond",serif;font-weight:600;color:var(--cinabru);margin-right:.5rem;font-size:1.1rem}
+.zile li.hram{background:linear-gradient(90deg, rgba(168,135,79,.10), transparent);padding-left:.8rem;border-radius:12px}
+.zile li.hram .zi::after{content:" · hramul";color:var(--aur);font-style:italic}
+
+/* citat */
+.citat blockquote{margin:0 auto;max-width:28ch;font-family:"EB Garamond",serif;font-size:clamp(1.6rem,1.2rem+1.4vw,2.4rem);line-height:1.35;color:var(--lapis-adanc);font-style:italic}
+.citat cite{display:block;margin-top:1.4rem;font-style:normal;color:var(--text-2);font-size:.92rem}
+
+/* pomelnic */
+.duo{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.duo .poza{aspect-ratio:4/5;border-radius:var(--arc);background:url(img/comunitate.jpg) center/cover;max-width:440px;width:100%;justify-self:center}
+.duo p.lead{margin:1rem 0 1.8rem}
+
+/* articole */
+.art{display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 280px), 1fr));gap:clamp(1.2rem,3vw,2.2rem);margin-top:2rem}
+.art article{display:flex;flex-direction:column;gap:.7rem}
+.art .im{aspect-ratio:5/4;border-radius:120px 120px var(--raza) var(--raza);background-size:cover;background-position:center}
+.art time{font-size:.78rem;color:var(--aur);letter-spacing:.14em;text-transform:uppercase}
+.art h3{font-weight:400}
+.art p{color:var(--text-2);font-size:.95rem}
+
+/* vizita + sprijin */
+.info{display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 320px), 1fr));gap:clamp(1.2rem,3vw,2rem)}
+.info > div{padding:clamp(1.6rem,3vw,2.4rem)}
+.info p{color:var(--text-2);margin:.8rem 0 1.4rem}
+.iban{font-family:ui-monospace,Consolas,monospace;font-size:.92rem;word-break:break-all;background:var(--hartie);border:1px dashed var(--aur-pal);border-radius:12px;padding:.8rem 1rem;margin:0 0 1rem}
+
+footer{padding:3rem 0 calc(2.5rem + env(safe-area-inset-bottom));color:var(--text-2);border-top:1px solid var(--sticla-margine)}
+footer .cont{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2rem}
+footer h3{font-size:1.15rem;margin-bottom:.6rem}
+footer .jos{grid-column:1/-1;font-size:.8rem;padding-top:1.5rem;border-top:1px solid var(--sticla-margine)}
+
+
+/* cuvântul ierarhului */
+.ierarh .cont{display:grid;grid-template-columns:minmax(220px,.7fr) 1.3fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.portret{position:relative;aspect-ratio:3/4;max-width:340px;width:100%;justify-self:center;border-radius:var(--arc);background:linear-gradient(165deg,#3b5279,#1f2f4b);display:grid;place-items:center;text-align:center;color:var(--aur-pal);font-size:.85rem;padding:2rem}
+.portret::after{content:"";position:absolute;inset:-10px;border:1px solid var(--aur-pal);border-radius:var(--arc);pointer-events:none}
+.ierarh blockquote{margin:1.2rem 0 0;font-family:"EB Garamond",serif;font-size:clamp(1.35rem,1.1rem+.9vw,1.9rem);line-height:1.45;color:var(--lapis-adanc)}
+.ierarh .semn{margin-top:1.4rem;font-family:"EB Garamond",serif;font-size:1.15rem;color:var(--text)}
+.ierarh .semn small{display:block;font-family:system-ui,sans-serif;font-size:.8rem;color:var(--text-2)}
+/* hramul */
+.hram-s .cont{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.icoana{aspect-ratio:3/4;max-width:320px;width:100%;justify-self:center;border-radius:var(--arc);background:radial-gradient(circle at 50% 30%,#e9d39f 0 18%,#c9a862 19% 21%,transparent 22%),linear-gradient(170deg,#b8955a,#7e6236);display:grid;place-items:end center;padding:1.4rem;color:#fff8e8;font-size:.8rem;text-align:center;box-shadow:0 24px 50px rgba(126,98,54,.25)}
+.zile-pana{display:inline-flex;align-items:baseline;gap:.5rem;margin:1.2rem 0 1.6rem;padding:.6rem 1.1rem;border-radius:999px}
+.zile-pana b{font-family:"EB Garamond",serif;font-size:1.8rem;color:var(--cinabru);font-weight:400;line-height:1}
+/* taine: acordeon */
+.taine{max-width:780px;margin:3rem auto 0;text-align:left}
+.taine details{border-bottom:1px solid var(--sticla-margine)}
+.taine details:first-child{border-top:1px solid var(--sticla-margine)}
+.taine summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.25rem .2rem;font-family:"EB Garamond",serif;font-size:1.35rem;color:var(--lapis-adanc);min-height:56px}
+.taine summary::-webkit-details-marker{display:none}
+.taine summary::after{content:"+";font-family:system-ui,sans-serif;font-size:1.4rem;color:var(--aur);transition:transform .2s}
+.taine details[open] summary::after{transform:rotate(45deg)}
+.taine ul{margin:0 0 1.4rem;padding-left:1.2rem;color:var(--text-2)}
+.taine li{margin:.35rem 0}
+/* predica audio */
+.predica{display:flex;gap:1.2rem;align-items:center;padding:1.3rem 1.5rem;margin-top:2rem}
+.play{flex:0 0 58px;height:58px;border-radius:50%;border:1px solid var(--aur);background:var(--hartie);color:var(--lapis-adanc);font-size:1.2rem;cursor:pointer;display:grid;place-items:center}
+.predica .bara-audio{height:4px;border-radius:4px;background:var(--sticla-margine);margin-top:.6rem;position:relative;overflow:hidden}
+.predica .bara-audio::before{content:"";position:absolute;inset:0 70% 0 0;background:var(--aur)}
+.predica small{color:var(--text-2)}
+/* aproape: whatsapp */
+.aproape .cont{display:flex;flex-wrap:wrap;gap:1.5rem 3rem;align-items:center;justify-content:space-between}
+.aproape h2{font-size:clamp(1.6rem,1.3rem+1vw,2.2rem)}
+.legaturi-eparhie a{white-space:nowrap}
+@media (max-width:1024px){.ierarh .cont,.hram-s .cont{grid-template-columns:1fr}.hram-s .icoana{order:-1}.portret{max-width:260px}}
+@media (max-width:560px){.portret,.icoana{max-width:220px}.ierarh blockquote{font-size:1.3rem}}
+
+
+/* firul purpuriu, ca la basilica.ro: fin, nu apăsător */
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:4px;background:var(--cinabru);z-index:40}
+header{border-top:4px solid var(--cinabru);box-shadow:inset 0 1px 0 var(--aur-pal)}
+.desp span{background:var(--cinabru);border-color:var(--cinabru)}
+.btn-plin{background:var(--cinabru)}
+.btn-plin:hover{background:var(--cinabru-adanc)}
+nav a:hover,nav a:focus-visible{border-color:var(--cinabru);color:var(--cinabru)}
+.cta-antet{border-color:var(--cinabru);color:var(--cinabru)}
+.cta-antet:hover{background:var(--cinabru);color:#fff}
+.azi{border-top:3px solid var(--cinabru)}
+.ierarh blockquote{border-left:3px solid var(--cinabru);padding-left:1.4rem}
+.zile li.hram{background:linear-gradient(90deg, rgba(142,14,34,.07), transparent);box-shadow:inset 3px 0 0 var(--cinabru)}
+.taine summary::after{color:var(--cinabru)}
+.play{border-color:var(--cinabru);color:var(--cinabru)}
+.predica .bara-audio::before{background:var(--cinabru)}
+footer{border-top:4px solid var(--cinabru)}
+footer .jos{color:var(--text-2)}
+
+
+/* galerie */
+.galerie{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(150px,16vw,230px);grid-auto-flow:dense;gap:clamp(.6rem,1.4vw,1rem);margin-top:2rem}
+.galerie button{all:unset;cursor:zoom-in;position:relative;overflow:hidden;border-radius:var(--raza);background:var(--fond-2)}
+.galerie button:focus-visible{outline:3px solid var(--aur);outline-offset:3px}
+.galerie img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.galerie button:hover img{transform:scale(1.04)}
+.galerie .inalt{grid-row:span 2}
+.galerie .lat{grid-column:span 2}
+.galerie .arcada{border-radius:999px 999px var(--raza) var(--raza)}
+.galerie figcaption{position:absolute;left:.7rem;bottom:.7rem;padding:.25rem .7rem;border-radius:999px;font-size:.78rem;background:var(--sticla);color:var(--text);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+dialog.lumina{border:0;padding:0;background:transparent;max-width:min(92vw,1400px);max-height:90vh}
+dialog.lumina::backdrop{background:rgba(20,26,40,.82)}
+dialog.lumina img{max-width:100%;max-height:84vh;border-radius:16px;display:block;margin:auto}
+dialog.lumina p{color:#f3ead8;text-align:center;margin-top:.7rem}
+dialog.lumina .inchide{position:absolute;top:8px;right:8px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(251,248,242,.85);font-size:1.4rem;cursor:pointer}
+/* articol evidențiat */
+.art-mare{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;margin-top:3rem;text-decoration:none;color:var(--text)}
+.art-mare .im{aspect-ratio:16/10;border-radius:200px 200px var(--raza) var(--raza);background-size:cover;background-position:center}
+.art-mare h3{font-size:clamp(1.6rem,1.2rem+1.2vw,2.3rem);font-weight:400;margin:.4rem 0 .8rem}
+.art-mare p{color:var(--text-2)}
+.art-mare .citeste{display:inline-block;margin-top:1.2rem;color:var(--cinabru);font-weight:600}
+@media (min-width:901px){
+.galerie>figure:nth-child(1){grid-area:1/1/3/2}.galerie>figure:nth-child(2){grid-area:1/2/2/4}.galerie>figure:nth-child(3){grid-area:1/4/3/5}
+.galerie>figure:nth-child(4){grid-area:2/2/4/3}.galerie>figure:nth-child(5){grid-area:2/3/4/4}.galerie>figure:nth-child(6){grid-area:4/2/5/4}
+.galerie>figure:nth-child(7){grid-area:3/4/5/5}.galerie>figure:nth-child(8){grid-area:3/1/5/2}}
+@media (max-width:900px){.galerie{grid-template-columns:repeat(2,1fr)}.art-mare{grid-template-columns:1fr}}
+@media (max-width:420px){.galerie{grid-auto-rows:140px}.galerie .lat{grid-column:span 2}}
+
+/* ecrane mari: mai mult aer, nu mai lat */
+@media (min-width:1800px){:root{--raza:26px}}
+header.meniu-deschis nav{display:block;position:absolute;left:0;right:0;top:100%;padding:1rem clamp(18px,5vw,48px) 1.5rem;background:var(--sticla);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--sticla-margine)}
+header.meniu-deschis nav ul{flex-direction:column;align-items:stretch;gap:0}
+header.meniu-deschis nav a{display:block;padding:.9rem 0;font-size:1.05rem;border-bottom:1px solid var(--sticla-margine)}
+/* tabletă */
+@media (max-width:1024px){
+  nav{display:none} .meniu-tel{display:inline-flex}
+  .hero .cont,.program,.duo{grid-template-columns:1fr}
+  .arc{max-width:520px;width:100%;justify-self:center}
+  .azi{left:50%;transform:translateX(-50%);bottom:-40px}
+  .hero{padding-bottom:6rem}
+}
+/* telefon */
+@media (max-width:560px){
+  header .cont{min-height:64px}
+  .sigla b{font-size:1.02rem}
+  .cta-antet{display:none}
+  .arc::before{display:none}
+  .azi{position:relative;left:auto;transform:none;bottom:auto;width:100%;margin-top:-70px}
+  .zile li{grid-template-columns:1fr;gap:.3rem}
+  .btns .btn{flex:1 1 100%}
+}
+/* telefon culcat: hero mai scund */
+@media (max-height:500px) and (orientation:landscape){.hero .cont{grid-template-columns:1.2fr .8fr}.arc .poza{aspect-ratio:4/3}.azi{position:relative;left:auto;bottom:auto;transform:none;margin-top:1rem;width:100%}}
+</style>
+</head>
+<body>
+<a class="sari" href="#continut">Sari la conținut</a>
+
+<header>
+  <div class="cont">
+    <a class="sigla" href="#">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="#a8874f"/><path d="M18.5 8h3v6h6v3h-6v15h-3V17h-6v-3h6z" fill="#2e4468"/></svg>
+      <b>Parohia «Sf. Ierarh Nicolae»</b>
+    </a>
+    <nav aria-label="Meniul principal"><ul>
+      <li><a href="#program">Slujbe</a></li>
+      <li><a href="#prima-data">Prima dată la noi</a></li>
+      <li><a href="#taine">Taine</a></li>
+      <li><a href="#vesti">Vești</a></li>
+      <li><a href="#galerie">Galerie</a></li>
+      <li><a href="#vizita">Contact</a></li>
+    </ul></nav>
+    <div class="unelte">
+      <button class="icbtn" id="btn-a" aria-expanded="false" aria-controls="panou-a" title="Mărimea textului și contrastul">Aa</button>
+      <a class="btn btn-linie cta-antet" href="#pomelnic">Pomelnic</a>
+      <button class="icbtn meniu-tel" id="btn-meniu" aria-label="Meniu" aria-expanded="false"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    </div>
+  </div>
+  <div class="panou-a sticla" id="panou-a" role="group" aria-label="Accesibilitate">
+    <span class="mic" style="color:var(--text-2)">Mărimea textului</span>
+    <div class="rand"><button data-m="" aria-pressed="true">A</button><button data-m="mare" aria-pressed="false" style="font-size:1.05rem">A+</button><button data-m="foarte-mare" aria-pressed="false" style="font-size:1.2rem">A++</button></div>
+    <button id="contrast" aria-pressed="false">Contrast mare</button>
+  </div>
+</header>
+
+<main id="continut">
+<section class="hero" aria-label="Bun venit" style="padding-top:clamp(2rem,4vw,4rem)">
+  <div class="cont">
+    <div>
+      <p class="mic">Biserica Ortodoxă Română · Orașul Demo</p>
+      <div class="desp" aria-hidden="true"><span></span></div>
+      <h1>Bine ați venit <em>acasă</em></h1>
+      <p class="lead">O biserică vie, cu ușile deschise. Vă așteptăm la slujbe, oricine ați fi și oricât timp ar fi trecut.</p>
+      <div class="btns">
+        <a class="btn btn-plin" href="#program">Programul slujbelor</a>
+        <a class="btn btn-linie" href="#prima-data">Prima dată la noi?</a>
+      </div>
+    </div>
+    <div class="arc">
+      <div class="poza" role="img" aria-label="Biserica parohiei la apus"></div>
+      <aside class="azi sticla" aria-label="Astăzi">
+        <p class="mic">Astăzi · 29 noiembrie</p>
+        <h3>Sf. Mucenici Paramon și Filumen</h3>
+        <p>Postul Nașterii · dezlegare la pește</p>
+        <div class="ora"><b>17:00</b><span>Vecernia</span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="prima-data">
+  <div class="cont centrat">
+    <p class="mic">Prima dată la noi?</p>
+    <div class="desp" aria-hidden="true"><span></span></div>
+    <h2>Veniți așa cum sunteți</h2>
+    <p class="lead" style="margin-top:1rem">Nu trebuie să știți totul dinainte. Cineva vă va ajuta cu drag.</p>
+    <div class="usi">
+      <a class="usa sticla" href="#program"><span class="simb" aria-hidden="true">✝</span><h3>Slujbele</h3><p>Liturghia durează cam o oră și jumătate. Puteți sta oricât, în picioare sau pe scaun.</p></a>
+      <a class="usa sticla" href="#vizita"><span class="simb" aria-hidden="true">✉</span><h3>Vorbiți cu părintele</h3><p>Pentru spovedanie, botez sau cununie, oricând după slujbă sau la telefon.</p></a>
+      <a class="usa sticla" href="#vizita"><span class="simb" aria-hidden="true">⌂</span><h3>Cum ajungeți</h3><p>Via Esempio 1. Parcare în curte, rampă pentru cărucioare la intrarea laterală.</p></a>
+    </div>
+  </div>
+</section>
+
+<section id="program">
+  <div class="cont program">
+    <div>
+      <p class="mic">Rugăciunea parohiei</p>
+      <div class="desp" aria-hidden="true"><span></span></div>
+      <h2>Slujbele până la hram</h2>
+      <p class="lead" style="margin:1rem 0 2rem">Programul se schimbă în posturi și la praznice. Îl găsiți mereu aici, la zi.</p>
+      <a class="btn btn-linie" href="#">Tot programul lunii</a>
+    </div>
+    <ul class="zile">
+      <li><span class="zi">Luni <small>30 noiembrie · Sf. Ap. Andrei</small></span><span class="sl"><span><b>08:00</b>Sfânta Liturghie</span></span></li>
+      <li><span class="zi">Marți <small>1 decembrie · Ziua României</small></span><span class="sl"><span><b>10:00</b>Te Deum</span></span></li>
+      <li><span class="zi">Miercuri <small>2 decembrie</small></span><span class="sl"><span><b>18:00</b>Paraclisul Maicii Domnului</span></span></li>
+      <li><span class="zi">Vineri <small>4 decembrie · Sf. Mc. Varvara</small></span><span class="sl"><span><b>08:00</b>Sfânta Liturghie</span><span><b>18:00</b>Sfântul Maslu</span></span></li>
+      <li><span class="zi">Sâmbătă <small>5 decembrie</small></span><span class="sl"><span><b>17:00</b>Vecernia și spovedanie</span></span></li>
+      <li class="hram"><span class="zi">Duminică <small>6 decembrie · Sf. Ierarh Nicolae</small></span><span class="sl"><span><b>09:00</b>Utrenia</span><span><b>10:00</b>Sfânta Liturghie</span></span></li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="alt ierarh" id="ierarhul" aria-labelledby="t-ierarh">
+  <div class="cont">
+    <div class="portret" role="img" aria-label="Fotografia Ierarhului">Aici stă fotografia<br>Ierarhului eparhiei</div>
+    <div>
+      <p class="mic">Cuvântul Ierarhului</p>
+      <div class="desp" aria-hidden="true"><span></span></div>
+      <h2 id="t-ierarh">Din Pastorala la Nașterea Domnului</h2>
+      <blockquote>„Iubiți frați și surori, Hristos vine și în casele noastre, ca odinioară în ieslea din Betleem. Să-I facem loc în inimă prin rugăciune, prin împăcare și prin mila arătată celui de lângă noi.”</blockquote>
+      <p class="semn">† Ierarhul eparhiei<small>Text demonstrativ · parohia pune aici cuvântul Ierarhului său, cu acordul eparhiei</small></p>
+      <div class="btns" style="margin-top:1.8rem"><a class="btn btn-linie" href="#">Citiți pastorala întreagă</a><a class="btn btn-linie" href="#">Site-ul eparhiei</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="hram-s" id="hramul" aria-labelledby="t-hram">
+  <div class="cont">
+    <div>
+      <p class="mic">Ocrotitorul parohiei</p>
+      <div class="desp" aria-hidden="true"><span></span></div>
+      <h2 id="t-hram">Sfântul Ierarh Nicolae</h2>
+      <p class="lead" style="margin-top:1rem">Arhiepiscop al Mirelor Lichiei în secolul al IV-lea, iubit pentru milostenia făcută în ascuns. Ne rugăm lui pentru copii, pentru familii și pentru cei aflați la drum.</p>
+      <p class="zile-pana sticla">Hramul, 6 decembrie · <b>7</b> zile</p>
+      <div class="btns"><a class="btn btn-plin" href="#">Programul hramului</a><a class="btn btn-linie" href="#">Acatistul Sfântului</a></div>
+    </div>
+    <div class="icoana" role="img" aria-label="Icoana hramului">Aici stă fotografia icoanei hramului, din biserica parohiei</div>
+  </div>
+</section>
+
+<section class="alt citat">
+  <div class="cont centrat">
+    <div class="desp" aria-hidden="true"><span></span></div>
+    <blockquote>„Biserica nu e un muzeu al celor desăvârșiți, ci o casă pentru cei care se întorc.”</blockquote>
+    <cite>Pr. Ioan Exemplu, parohul bisericii</cite>
+  </div>
+</section>
+
+<section id="pomelnic">
+  <div class="cont duo">
+    <div class="poza" role="img" aria-label="Lumânări aprinse în biserică"></div>
+    <div>
+      <p class="mic">Pomelnic online</p>
+      <div class="desp" aria-hidden="true"><span></span></div>
+      <h2>Ne rugăm pentru cei dragi ai dumneavoastră</h2>
+      <p class="lead">Scrieți numele de botez ale celor vii și ale celor adormiți. Părintele le pomenește la Sfânta Liturghie.</p>
+      <div class="btns"><a class="btn btn-plin" href="#">Trimiteți un pomelnic</a><a class="btn btn-linie" href="#">Programați o slujbă</a></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="alt" id="taine" aria-labelledby="t-taine">
+  <div class="cont centrat">
+    <p class="mic">Taine și slujbe</p>
+    <div class="desp" aria-hidden="true"><span></span></div>
+    <h2 id="t-taine">Ce trebuie să pregătiți</h2>
+    <p class="lead" style="margin-top:1rem">Pe scurt, ca să nu fie nevoie de drumuri în plus. Pentru orice nelămurire, sunați-l pe părintele.</p>
+    <div class="taine">
+      <details><summary>Botez</summary><ul><li>certificatul de naștere al copilului;</li><li>nașii să fie creștini ortodocși;</li><li>programarea cu cel puțin două săptămâni înainte.</li></ul></details>
+      <details><summary>Cununie</summary><ul><li>certificatul de căsătorie civilă;</li><li>spovedania mirilor înainte de nuntă;</li><li>nașii creștini ortodocși, cununați religios.</li></ul></details>
+      <details><summary>Spovedanie și Sfânta Împărtășanie</summary><ul><li>sâmbăta, după Vecernie, sau prin programare;</li><li>pentru bolnavi, părintele vine acasă.</li></ul></details>
+      <details><summary>Înmormântare și parastas</summary><ul><li>sunați-l pe părintele cât mai repede, la orice oră;</li><li>certificatul de deces;</li><li>parastasele se programează după Sfânta Liturghie.</li></ul></details>
+    </div>
+    <p style="margin-top:2rem"><a class="btn btn-plin" href="#">Programați o slujbă</a></p>
+  </div>
+</section>
+
+<section id="vesti">
+  <div class="cont">
+    <div class="centrat"><p class="mic">Din viața parohiei</p><div class="desp" aria-hidden="true"><span></span></div><h2>Vești</h2></div>
+    <div class="predica sticla" role="group" aria-label="Predica de duminică">
+      <button class="play" aria-label="Ascultați predica">▶</button>
+      <div style="flex:1;min-width:0"><p class="mic" style="letter-spacing:.12em">Predica de duminică</p><p style="font-family:'EB Garamond',serif;font-size:1.25rem;color:var(--lapis-adanc)">Bogatul care a întrebat „ce să fac?”</p><div class="bara-audio" aria-hidden="true"></div><small>18 minute · se poate asculta și în mașină</small></div>
+    </div>
+    <a class="art-mare" href="articol-sf-andrei.html">
+      <div class="im" style="background-image:url(img/galerie/07-biserica-iarna.jpg)" role="img" aria-label="Biserică de lemn în zăpadă"></div>
+      <div>
+        <time class="mic" style="color:var(--cinabru)">30 noiembrie</time>
+        <h3>Sfântul Apostol Andrei, cel întâi chemat, ocrotitorul României</h3>
+        <p>Pescarul din Betsaida care L-a urmat cel dintâi pe Hristos și I-a adus pe fratele său, Petru. Tradiția Bisericii spune că a propovăduit Evanghelia în Sciția Mică, pe pământul Dobrogei de azi.</p>
+        <span class="citeste">Citiți articolul →</span>
+      </div>
+    </a>
+    <div class="art">
+      <article><div class="im" style="background-image:url(img/comunitate.jpg)"></div><time>28 noiembrie</time><h3>Colindăm împreună</h3><p>Repetiții pentru copii, sâmbăta după Vecernie.</p></article>
+      <article><div class="im" style="background-image:url(img/biserica.jpg)"></div><time>24 noiembrie</time><h3>Hramul bisericii</h3><p>Programul zilei de 6 decembrie și masa de după slujbă.</p></article>
+      <article><div class="im" style="background:linear-gradient(160deg,#3a5279,#1f2f4b)"></div><time>15 noiembrie</time><h3>Postul Nașterii Domnului</h3><p>Un îndemn scurt pentru familie.</p></article>
+    </div>
+  </div>
+</section>
+
+
+<section id="galerie" aria-labelledby="t-galerie">
+  <div class="cont">
+    <div class="centrat"><p class="mic">Galerie</p><div class="desp" aria-hidden="true"><span></span></div><h2 id="t-galerie">Viața parohiei în imagini</h2><p class="lead" style="margin-top:1rem">Praznice, hramuri, mese de obște și clipe liniștite din curtea bisericii.</p></div>
+    <div class="galerie">
+      <figure style="margin:0" class="inalt"><button class="arcada" style="width:100%;height:100%" data-cap="Lumânări aprinse la intrarea în biserică"><img src="img/galerie/01-lumanari.jpg" alt="Lumânări aprinse în nisip, la intrarea în biserică"><figcaption>Lumânări</figcaption></button></figure>
+      <figure style="margin:0" class="lat"><button style="width:100%;height:100%" data-cap="Pridvorul bisericii, într-o seară de iarnă"><img src="img/galerie/03-pridvor-iarna.jpg" alt="Pridvorul sculptat al bisericii de lemn, iarna"><figcaption>Pridvorul, iarna</figcaption></button></figure>
+      <figure style="margin:0" class="inalt"><button style="width:100%;height:100%" data-cap="Clopotele din clopotniță"><img src="img/galerie/02-clopote.jpg" alt="Clopote de bronz în clopotnița de lemn"><figcaption>Clopotnița</figcaption></button></figure>
+      <figure style="margin:0" class="inalt"><button style="width:100%;height:100%" data-cap="Ouă roșii pe ștergar tradițional"><img src="img/galerie/04-oua-stergar.jpg" alt="Coș cu ouă roșii pe un ștergar cusut"><figcaption>Sfintele Paști</figcaption></button></figure>
+      <figure style="margin:0" class="inalt"><button style="width:100%;height:100%" data-cap="Masa de obște la hram"><img src="img/galerie/05-masa-hram.jpg" alt="Masă lungă întinsă în curtea bisericii"><figcaption>Masa de hram</figcaption></button></figure>
+      <figure style="margin:0" class="lat"><button style="width:100%;height:100%" data-cap="Biserica parohiei sub zăpadă"><img src="img/galerie/07-biserica-iarna.jpg" alt="Biserica de lemn sub zăpadă, seara"><figcaption>Biserica, iarna</figcaption></button></figure>
+      <figure style="margin:0" class="inalt"><button style="width:100%;height:100%" data-cap="Cozonac și ouă roșii, binecuvântate la Înviere"><img src="img/galerie/06-cozonac.jpg" alt="Cozonac și ouă roșii pe ștergar"><figcaption>Bucatele de Paști</figcaption></button></figure>
+      <figure style="margin:0" class="inalt"><button style="width:100%;height:100%" data-cap="Lumânări pentru cei vii și pentru cei adormiți"><img src="img/galerie/08-lumanari-2.jpg" alt="Lumânări aprinse în sfeșnic, în pridvorul bisericii"><figcaption>Pentru cei dragi</figcaption></button></figure>
+    </div>
+    <p class="centrat" style="margin-top:2.2rem"><a class="btn btn-linie" href="#">Toate fotografiile</a></p>
+  </div>
+  <dialog class="lumina" id="lumina" aria-label="Fotografie mărită"><button class="inchide" aria-label="Închide">×</button><img alt=""><p></p></dialog>
+</section>
+
+<section class="alt aproape" aria-labelledby="t-aproape" style="padding:clamp(2rem,4vw,3.4rem) 0">
+  <div class="cont">
+    <div><p class="mic">Rămâneți aproape</p><h2 id="t-aproape" style="margin-top:.5rem">Programul, direct pe telefon</h2><p class="lead" style="margin-top:.6rem">Un mesaj scurt pe săptămână. Fără reclame, fără grabă.</p></div>
+    <div class="btns"><a class="btn btn-plin" href="#">Canalul de WhatsApp</a><a class="btn btn-linie" href="#">Telegram</a><a class="btn btn-linie" href="#">Prin e-mail</a></div>
+  </div>
+</section>
+
+<section id="vizita">
+  <div class="cont info">
+    <div class="sticla">
+      <p class="mic">Ne găsiți</p>
+      <h2 style="font-size:1.8rem;margin-top:.6rem">Via Esempio 1, Orașul Demo</h2>
+      <p>Pr. Ioan Exemplu · <a href="tel:+39000000000">+39 000 000 000</a><br><a href="mailto:parohie@example.org">parohie@example.org</a></p>
+      <a class="btn btn-linie" href="#">Deschideți harta</a>
+    </div>
+    <div class="sticla">
+      <p class="mic">Sprijin</p>
+      <h2 style="font-size:1.8rem;margin-top:.6rem">Ajutați biserica să rămână vie</h2>
+      <p>Pentru lumânări, încălzire și ajutorul celor nevoiași.</p>
+      <div class="iban">IT00 X000 0000 0000 0000 0000 000</div>
+      <div class="btns"><button class="btn btn-linie" type="button">Copiați IBAN-ul</button><a class="btn btn-plin" href="#">Donați online</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="cont">
+    <div><h3>Parohia «Sfântul Ierarh Nicolae»</h3><p>Biserica Ortodoxă Română<br>Via Esempio 1, Orașul Demo</p></div>
+    <div><h3>Slujbele obișnuite</h3><p>Duminica: Utrenia 9:00, Liturghia 10:00<br>Sâmbăta: Vecernia 17:00</p></div>
+    <div><h3>Pe scurt</h3><p><a href="#pomelnic">Pomelnic</a> · <a href="#program">Program</a> · <a href="#vizita">Contact</a><br><a href="#" lang="it">In italiano</a> · <a href="#">Confidențialitate</a></p><p class="legaturi-eparhie" style="margin-top:.8rem"><a href="#">Eparhia</a> · <a href="https://basilica.ro">Basilica.ro</a> · <a href="https://www.trinitas.tv">Trinitas TV</a></p></div>
+    <div class="jos">Site realizat cu Candela Parohiei · Proiect demonstrativ</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var h=document.documentElement, p=document.getElementById('panou-a'), a=document.getElementById('btn-a');
+  a.addEventListener('click',function(){var d=p.classList.toggle('deschis');a.setAttribute('aria-expanded',d)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){p.classList.remove('deschis');a.setAttribute('aria-expanded','false')}});
+  var hd=document.querySelector('header'), bm=document.getElementById('btn-meniu');
+  bm.addEventListener('click',function(){var d=hd.classList.toggle('meniu-deschis');bm.setAttribute('aria-expanded',d)});
+  hd.querySelectorAll('nav a').forEach(function(x){x.addEventListener('click',function(){hd.classList.remove('meniu-deschis');bm.setAttribute('aria-expanded','false')})});
+  var dl=document.getElementById('lumina');
+  document.querySelectorAll('.galerie button').forEach(function(b){b.addEventListener('click',function(){var i=b.querySelector('img');dl.querySelector('img').src=i.src;dl.querySelector('img').alt=i.alt;dl.querySelector('p').textContent=b.dataset.cap;dl.showModal()})});
+  dl.querySelector('.inchide').addEventListener('click',function(){dl.close()});
+  dl.addEventListener('click',function(e){if(e.target===dl)dl.close()});
+  var b=p.querySelectorAll('button[data-m]');
+  function m(v){h.classList.remove('mare','foarte-mare');if(v)h.classList.add(v);b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.m===v)});try{localStorage.setItem('candela-text',v)}catch(e){}}
+  b.forEach(function(x){x.addEventListener('click',function(){m(x.dataset.m)})});
+  var c=document.getElementById('contrast');
+  c.addEventListener('click',function(){var on=h.classList.toggle('contrast');c.setAttribute('aria-pressed',on);try{localStorage.setItem('candela-contrast',on?'1':'')}catch(e){}});
+  try{m(localStorage.getItem('candela-text')||'');if(localStorage.getItem('candela-contrast')){h.classList.add('contrast');c.setAttribute('aria-pressed','true')}}catch(e){}
+})();
+</script>
+</body>
+</html>
