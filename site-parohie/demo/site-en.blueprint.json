@@ -65,10 +65,82 @@
     },
     {
       "step": "writeFile",
+      "path": "/wordpress/wp-content/candela-demo/comun-v07.php",
+      "data": {
+        "resource": "url",
+        "url": "https://researchmind.org/site-parohie/demo/demo/comun-v07.php"
+      }
+    },
+    {
+      "step": "writeFile",
       "path": "/wordpress/wp-content/candela-demo/imagini/cruce.jpg",
       "data": {
         "resource": "url",
         "url": "https://researchmind.org/site-parohie/demo/demo/imagini/cruce.jpg"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/candela-demo/imagini/galerie-01-lumanari.jpg",
+      "data": {
+        "resource": "url",
+        "url": "https://researchmind.org/site-parohie/demo/demo/imagini/galerie-01-lumanari.jpg"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/candela-demo/imagini/galerie-02-clopote.jpg",
+      "data": {
+        "resource": "url",
+        "url": "https://researchmind.org/site-parohie/demo/demo/imagini/galerie-02-clopote.jpg"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/candela-demo/imagini/galerie-03-pridvor-iarna.jpg",
+      "data": {
+        "resource": "url",
+        "url": "https://researchmind.org/site-parohie/demo/demo/imagini/galerie-03-pridvor-iarna.jpg"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/candela-demo/imagini/galerie-04-oua-stergar.jpg",
+      "data": {
+        "resource": "url",
+        "url": "https://researchmind.org/site-parohie/demo/demo/imagini/galerie-04-oua-stergar.jpg"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/candela-demo/imagini/galerie-05-masa-hram.jpg",
+      "data": {
+        "resource": "url",
+        "url": "https://researchmind.org/site-parohie/demo/demo/imagini/galerie-05-masa-hram.jpg"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/candela-demo/imagini/galerie-06-cozonac.jpg",
+      "data": {
+        "resource": "url",
+        "url": "https://researchmind.org/site-parohie/demo/demo/imagini/galerie-06-cozonac.jpg"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/candela-demo/imagini/galerie-07-biserica-iarna.jpg",
+      "data": {
+        "resource": "url",
+        "url": "https://researchmind.org/site-parohie/demo/demo/imagini/galerie-07-biserica-iarna.jpg"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/candela-demo/imagini/galerie-08-lumanari-2.jpg",
+      "data": {
+        "resource": "url",
+        "url": "https://researchmind.org/site-parohie/demo/demo/imagini/galerie-08-lumanari-2.jpg"
       }
     },
     {
@@ -106,7 +178,7 @@
         "start_of_week": "0",
         "candela_organizatie": {
           "nume": "St. Nicholas Orthodox Church",
-          "hram": "A demo project by Candela Parohiei",
+          "hram": "Saint Nicholas",
           "hram_data": "12-06",
           "adresa": "100 Example Street, Springfield",
           "telefon": "+1 555 000 0000",

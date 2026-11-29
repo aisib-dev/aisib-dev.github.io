@@ -65,10 +65,82 @@
     },
     {
       "step": "writeFile",
+      "path": "/wordpress/wp-content/candela-demo/comun-v07.php",
+      "data": {
+        "resource": "url",
+        "url": "https://researchmind.org/site-parohie/demo/demo/comun-v07.php"
+      }
+    },
+    {
+      "step": "writeFile",
       "path": "/wordpress/wp-content/candela-demo/imagini/cruce.jpg",
       "data": {
         "resource": "url",
         "url": "https://researchmind.org/site-parohie/demo/demo/imagini/cruce.jpg"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/candela-demo/imagini/galerie-01-lumanari.jpg",
+      "data": {
+        "resource": "url",
+        "url": "https://researchmind.org/site-parohie/demo/demo/imagini/galerie-01-lumanari.jpg"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/candela-demo/imagini/galerie-02-clopote.jpg",
+      "data": {
+        "resource": "url",
+        "url": "https://researchmind.org/site-parohie/demo/demo/imagini/galerie-02-clopote.jpg"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/candela-demo/imagini/galerie-03-pridvor-iarna.jpg",
+      "data": {
+        "resource": "url",
+        "url": "https://researchmind.org/site-parohie/demo/demo/imagini/galerie-03-pridvor-iarna.jpg"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/candela-demo/imagini/galerie-04-oua-stergar.jpg",
+      "data": {
+        "resource": "url",
+        "url": "https://researchmind.org/site-parohie/demo/demo/imagini/galerie-04-oua-stergar.jpg"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/candela-demo/imagini/galerie-05-masa-hram.jpg",
+      "data": {
+        "resource": "url",
+        "url": "https://researchmind.org/site-parohie/demo/demo/imagini/galerie-05-masa-hram.jpg"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/candela-demo/imagini/galerie-06-cozonac.jpg",
+      "data": {
+        "resource": "url",
+        "url": "https://researchmind.org/site-parohie/demo/demo/imagini/galerie-06-cozonac.jpg"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/candela-demo/imagini/galerie-07-biserica-iarna.jpg",
+      "data": {
+        "resource": "url",
+        "url": "https://researchmind.org/site-parohie/demo/demo/imagini/galerie-07-biserica-iarna.jpg"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/candela-demo/imagini/galerie-08-lumanari-2.jpg",
+      "data": {
+        "resource": "url",
+        "url": "https://researchmind.org/site-parohie/demo/demo/imagini/galerie-08-lumanari-2.jpg"
       }
     },
     {
@@ -98,7 +170,7 @@
     {
       "step": "setSiteOptions",
       "options": {
-        "blogname": "Parohia Sfântul Ierarh Nicolae",
+        "blogname": "Parohia «Sf. Ierarh Nicolae»",
         "blogdescription": "Proiect demonstrativ",
         "timezone_string": "Europe/Rome",
         "date_format": "j F Y",
@@ -106,7 +178,7 @@
         "start_of_week": "1",
         "candela_organizatie": {
           "nume": "Parohia Ortodoxă Română «Sfântul Ierarh Nicolae»",
-          "hram": "Proiect demonstrativ al Candela Parohiei",
+          "hram": "Sfântul Ierarh Nicolae",
           "hram_data": "12-06",
           "adresa": "Via Esempio 1, Orașul Demo",
           "telefon": "+39 000 000 000",

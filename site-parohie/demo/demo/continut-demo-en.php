@@ -8,6 +8,7 @@
 
 require_once '/wordpress/wp-load.php';
 require_once ABSPATH . 'wp-admin/includes/image.php';
+require_once __DIR__ . '/comun-v07.php';
 
 // Categories exist after activation; make sure anyway.
 Candela\Core\Articole\Articole::categorii();
@@ -53,7 +54,7 @@ $acasa = wp_insert_post(
 		'post_type'    => 'page',
 		'post_status'  => 'publish',
 		'post_title'   => 'Home',
-		'post_content' => $tipar ? $tipar['content'] : '',
+		'post_content' => $tipar ? candela_demo_v07( $tipar['content'], true ) : '',
 		'menu_order'   => 1,
 	)
 );
@@ -230,7 +231,7 @@ $dest = trailingslashit( $up['path'] ) . 'sigla-demo.png';
 copy( __DIR__ . '/imagini/sigla-demo.png', $dest );
 $sigla = wp_insert_attachment( array( 'post_mime_type' => 'image/png', 'post_title' => 'Parish logo (demo)', 'post_status' => 'inherit' ), $dest );
 wp_update_attachment_metadata( $sigla, wp_generate_attachment_metadata( $sigla, $dest ) );
-update_option( 'site_logo', $sigla );
+// No site_logo: the header shows the theme's drawn mark (gold circle, lapis cross), as in the design.
 update_option( 'site_icon', $sigla );
 
 echo 'demo ok';
