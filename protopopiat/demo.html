@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demonstrația interactivă</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=EB+Garamond:ital,wght@0,400;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: așezat, cald, bisericesc fără podoabe; vorbește unui protopop ocupat.
+   IDEA: condica protopopiatului: un manuscris în care fiecare parohie își scrie rândul.
+   PICTURE: telefonul preotului cu e-mailul grăbit, care devine coperta revistei în absida de aur.
+   COLOUR and TYPE: lapis și pergament, aur doar pe linii, cinabru doar la date; Cinzel pentru titluri, EB Garamond pentru text.
+   LAYOUT: bandă de titlu cu imaginea, apoi capitolele în file, fiecare cu un buton mare. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F7F0E1,#0E1630);--card:light-dark(#FBF7EE,#16214A);--ink:light-dark(#1B2A4A,#EFE6D2);
+--soft:light-dark(#5B2840,#D9B8C4);--line:light-dark(#E2D3B0,#2C3B6E);--gold:#B8892E;--lapis:#14234A;--lapis2:#1E3566;--cin:light-dark(#9E2B25,#E3796F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'EB Garamond',Georgia,serif;overflow-x:clip}
+h1,h2,h3,.cz{font-family:'Cinzel','EB Garamond',serif;font-weight:600;letter-spacing:.03em}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.08;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+h3{font-size:19px;margin:0 0 4px}
+a{color:inherit}
+.band{padding:clamp(26px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.demo{font-size:14px;color:var(--soft);font-style:italic}
+header.slim{background:var(--card);border-bottom:1px solid var(--line);font-size:15px}header.slim .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px max(3vw,10px)}header.slim a{color:var(--soft);font-weight:600;text-decoration:none}header.slim span{color:var(--soft)}
+header.top{background:var(--lapis);color:#F7F0E1;border-bottom:2px solid var(--gold)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:center}
+.hero p{font-size:19px;max-width:34em;margin:0 0 10px;color:#E9DFC9}
+.hero .demo{color:#C9A063}
+.scena{position:relative;min-height:420px}
+.abs{position:absolute;right:4%;top:0;width:min(62%,300px);aspect-ratio:210/297;border-radius:999px 999px 6px 6px;padding:6px;background:linear-gradient(180deg,#F2D88E,#B8892E 50%,#8A6524);box-shadow:0 18px 40px #0008}
+.abs img{width:100%;height:100%;object-fit:cover;border-radius:999px 999px 3px 3px;display:block}
+.tel{position:absolute;left:0;bottom:0;width:min(52%,240px);background:#0B1126;border-radius:26px;padding:12px 10px 16px;box-shadow:0 14px 30px #0009;border:1px solid #2C3B6E}
+.tel .ecran{background:#F4F4F1;color:#222;border-radius:16px;padding:10px 12px;font:13px/1.4 system-ui,sans-serif;min-height:180px}
+.tel .ecran b{display:block;font-size:12px;color:#666;margin-bottom:6px}
+.sageata{position:absolute;left:46%;bottom:34%;color:#F2D88E;font-size:34px}
+nav.cap{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav.cap .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 max(3vw,10px)}
+nav.cap a{flex:none;text-decoration:none;padding:13px 12px;font-size:16px;border-bottom:3px solid transparent;white-space:nowrap}
+nav.cap a.on{border-color:var(--gold);color:var(--soft);font-weight:600}
+section.vz{display:none}section.vz.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.card .poza{aspect-ratio:4/3;background:#ccc center/cover}
+.card .in{padding:12px 16px 16px}
+.kick{font-size:13px;color:var(--soft)}.data{color:var(--cin)}
+.filtre{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+button,.btn{font:inherit;cursor:pointer;border-radius:8px;min-height:44px;padding:8px 16px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.ales{background:var(--lapis2);color:#F7F0E1;border-color:var(--gold)}
+.mare{background:var(--lapis2);color:#F2D88E;border:2px solid var(--gold);font-size:21px;padding:14px 26px;font-family:'Cinzel',serif}
+.mare:hover{background:var(--lapis)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.lead{font-size:19px;max-width:44em}
+.foi{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 2px}
+.foi img{flex:none;width:min(78vw,360px);scroll-snap-align:center;border:1px solid var(--line);box-shadow:0 8px 22px #0003;border-radius:3px}
+.progres{height:6px;background:var(--line);border-radius:3px;overflow:hidden;max-width:420px;margin:12px 0}
+.progres div{height:100%;width:0;background:var(--gold);transition:width 1.6s ease}
+.doc{background:#fff;color:#1B2A4A;max-width:760px;padding:34px 40px;border:1px solid var(--line);box-shadow:0 8px 24px #0002;font-family:'Times New Roman',serif;font-size:15.5px}
+.doc h4{margin:16px 0 4px;color:#14234A}.doc ul{margin:0;padding-left:20px}.doc .gol{font-style:italic;color:#777}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--soft)}td.n{text-align:right;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:20px;background:#F2D88E;color:#5B2840}
+.ok{color:#2f7a42}.nu{color:var(--cin)}
+textarea,select{font:16px/1.5 system-ui,sans-serif;width:100%;border-radius:8px;border:1px solid var(--line);padding:10px;background:var(--card);color:var(--ink)}
+.rez{background:var(--card);border:1px solid var(--gold);border-radius:8px;padding:12px 14px;min-height:120px;font-size:18px}
+mark{background:#F2D88E;color:#1B2A4A;border-radius:2px}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:4px 14px}
+summary{cursor:pointer;font-weight:600;padding:10px 0;font-size:18px}
+.lacat{max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.pasi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.pasi div{border-top:2px solid var(--gold);padding-top:8px}
+.pasi b{font-family:'Cinzel',serif;color:var(--soft);font-size:22px;display:block}
+.taine{display:flex;gap:14px;flex-wrap:wrap}
+.taine button{flex:1;min-width:200px;padding:16px;border-radius:12px;border:1px solid var(--gold);background:var(--card);text-align:left}
+.taine button b{display:block;font-family:'Cinzel',serif;font-size:30px;color:var(--soft)}
+.taine button span{font-size:15px}
+.oglinda{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;max-width:860px;position:relative}
+.oglinda:before{content:"";position:absolute;inset:7px;border:1px solid rgba(184,137,46,.45);border-radius:10px;pointer-events:none}
+.og-cifre{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0 18px}
+.og-cifre div{text-align:center;border-top:2px solid var(--gold);padding-top:6px}
+.og-cifre b{display:block;font-family:'Cinzel',serif;font-size:28px;color:var(--soft)}
+.og-cifre span{font-size:14px}
+.oglinda h4{margin:6px 0 8px;font-size:18px}
+.lucr{padding:8px 0;border-bottom:1px dotted var(--line)}
+.lucr .bara{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:5px 0}
+.lucr .bara i{display:block;height:100%;background:var(--gold)}
+.lucr small{color:var(--soft)}
+.og-sprijin{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.og-share{display:flex;gap:10px;flex-wrap:wrap}
+.og-share a{text-decoration:none;display:inline-flex;align-items:center}
+.card-sh{width:min(100%,520px);aspect-ratio:1.91;background:#F7F0E1;color:#1B2A4A;border:1px solid #E2D3B0;border-radius:10px;display:grid;grid-template-columns:38% 1fr;overflow:hidden;box-shadow:0 10px 26px #0002}
+.card-sh .p{background:url(img/galerie-05-masa-hram.jpg) center/cover;border-right:3px solid #B8892E}
+.card-sh .t{padding:16px 18px;display:flex;flex-direction:column;justify-content:center}
+.card-sh .t b{font-family:'Cinzel',serif;font-size:19px;line-height:1.15;color:#14234A}
+.card-sh .t span{font-size:15px;margin-top:6px}
+.camp{display:block;margin:0 0 10px}.camp span{display:block;font-size:14px;color:var(--soft)}.camp input,.camp select{width:100%;font:16px system-ui,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+footer{background:var(--lapis);color:#E9DFC9;font-size:15px}
+@media(max-width:800px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.scena{min-height:360px}.pasi{grid-template-columns:minmax(0,1fr)}.doc{padding:20px}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.progres div{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="slim"><div class="wrap"><a href="index.html">← Înapoi la prezentare</a><span>Demonstrație interactivă · protopopiat și parohii fictive</span></div></header>
+
+<nav class="cap" aria-label="Capitole"><div class="wrap" id="nav"></div></nav>
+
+<main>
+<section class="vz band" id="acasa"><div class="wrap">
+  <h2>Știrile parohiilor, adunate singure</h2>
+  <p class="lead">Pagina protopopiatului primește automat tot ce publică parohiile. Nimic nu se șterge după câteva zile, ca pe Facebook: totul rămâne ordonat pe parohii și pe luni.</p>
+  <div class="filtre" id="filtre"></div>
+  <div class="grid" id="stiri"></div>
+</div></section>
+
+<section class="vz band" id="revista"><div class="wrap">
+  <h2>Revista lunii, la un buton</h2>
+  <p class="lead">Protopopul alege luna și apasă. Toate știrile marcate pentru revistă se așază în pagină, cu copertă, cuvânt înainte și cuprins, gata de tipar sau de trimis la episcopie.</p>
+  <button class="mare" id="faRevista">Fă revista lunii decembrie</button>
+  <div class="progres" id="prog" hidden><div></div></div>
+  <p id="revStare" class="kick"></p>
+  <div class="foi" id="foi" tabindex="0" aria-label="Paginile revistei"></div>
+</div></section>
+
+<section class="vz band" id="raport"><div class="wrap">
+  <h2>Raportul anual, completat din ce s-a publicat</h2>
+  <p class="lead">Fiecare știre are un capitol: liturgic, administrativ, catehetic, cultural, social-filantropic, publicistic. În decembrie, raportul se scoate în Word, pe aceste capitole; preotul doar completează și semnează.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0 18px">
+    <select id="parRap" style="max-width:340px"></select>
+    <button class="mare" id="faRaport">Fă raportul pe 2026</button>
+  </div>
+  <div id="rapDoc"></div>
+</div></section>
+
+<section class="vz band" id="panou"><div class="wrap">
+  <h2>Panoul protopopului</h2>
+  <p class="lead">Protopopiatul păstrează controlul: vedeți ce se publică, aprobați ce trebuie aprobat și sunteți anunțat la ce contează.</p>
+  <div class="cols">
+    <div>
+      <h3>Așteaptă aprobarea dumneavoastră</h3>
+      <div id="coada"></div>
+      <h3 style="margin-top:22px">Alertele alese</h3>
+      <table class="stack"><thead><tr><th>Când</th><th>Cum aflați</th></tr></thead><tbody id="alerte"></tbody></table>
+    </div>
+    <div>
+      <h3>Programul slujbelor, în toate parohiile</h3>
+      <div id="program"></div>
+      <h3 style="margin-top:22px">Cine a trimis vești luna aceasta</h3>
+      <table class="stack"><thead><tr><th>Parohia</th><th>Știri</th><th>Stare</th></tr></thead><tbody id="trimis"></tbody></table>
+    </div>
+  </div>
+</div></section>
+
+<section class="vz band" id="taine"><div class="wrap">
+  <h2>Evidența Sfintelor Taine, ținută pe parcurs</h2>
+  <p class="lead">După fiecare botez, cununie sau înmormântare, preotul apasă un buton pe telefon (sau scrie «botez» într-un e-mail). În decembrie, numerele intră singure în raportul anual. Se țin doar numerele, fără nume: datele oamenilor rămân în registrele parohiei.</p>
+  <p class="kick">Intrat ca: Pr. Mihail Demo · Parohia Sfântul Nicolae · anul 2026</p>
+  <div class="taine" id="tainePlus"></div>
+  <p id="taineMsg" class="kick" aria-live="polite"></p>
+  <h3 style="margin-top:22px">Toate parohiile, anul 2026</h3>
+  <table class="stack"><thead><tr><th>Parohia</th><th>Botezuri</th><th>Cununii</th><th>Înmormântări</th></tr></thead><tbody id="taineTab"></tbody></table>
+</div></section>
+
+<section class="vz band" id="oglinda"><div class="wrap">
+  <h2>Oglinda parohiei</h2>
+  <p class="lead">O pagină publică, făcută singură din ce publică preotul: ce s-a lucrat în parohie, câte daruri s-au strâns și ce s-a făcut cu ele. Credincioșii o pot trimite mai departe pe WhatsApp sau pe Facebook, cu un singur buton.</p>
+  <div class="oglinda">
+    <div class="og-cap"><div class="kick">Parohia Sfântul Nicolae · Valea Senină</div><h3>Anul 2026 în parohia noastră</h3></div>
+    <div class="og-cifre" id="ogCifre"></div>
+    <h4>Ce am făcut cu darurile dumneavoastră</h4>
+    <div id="ogLucrari"></div>
+    <div class="og-sprijin"><div><b>Sprijiniți parohia</b><br>Cont: RO49 AAAA 1B31 0075 9384 0000 (exemplu)<br>sau la pangar, cu chitanță.</div>
+      <div class="og-share"><a class="btn" id="shWa" target="_blank" rel="noopener">Trimiteți pe WhatsApp</a><a class="btn" id="shFb" target="_blank" rel="noopener">Distribuiți pe Facebook</a></div></div>
+  </div>
+  <h3 style="margin-top:26px">Imaginea care pleacă odată cu linkul</h3>
+  <div class="card-sh" id="cardSh"></div>
+</div></section>
+
+<section class="vz band" id="adeverinte"><div class="wrap">
+  <h2>Adeverințe de botez și de cununie, gata de semnat</h2>
+  <p class="lead">Preotul completează câteva câmpuri și adeverința iese cu antetul parohiei, cu acordul gramatical corect (botezat sau botezată, fiul sau fiica) și cu formula potrivită pentru minori. Textul se face după un șablon fix, fără inteligență artificială, ca numele și datele să rămână exact cum au fost scrise. Datele nu se păstrează pe site.</p>
+  <div class="cols">
+    <form id="adForm" class="lacat" style="max-width:none">
+      <div class="filtre" style="margin-top:0"><button type="button" class="ales" data-tip="botez">Botez</button><button type="button" data-tip="cununie">Cununie</button></div>
+      <div id="adCampuri"></div>
+    </form>
+    <div class="doc" id="adDoc" style="max-width:none"></div>
+  </div>
+</div></section>
+
+<section class="vz band" id="preoti"><div class="wrap">
+  <h2>Doar pentru preoți</h2>
+  <p class="lead">Circularele protopopiatului stau într-o pagină pe care o deschid numai preoții, fiecare cu contul lui. Protopopul scrie un e-mail la adresa de circulare a protopopiatului și circulara apare aici; vede și cine a citit-o.</p>
+  <div id="lacat" class="lacat">
+    <p style="margin-top:0">Preotul primește pe e-mail un link de intrare, fără parolă de ținut minte.</p>
+    <button class="mare" id="intra">Intră ca preot (demo)</button>
+  </div>
+  <div id="circ" hidden></div>
+</div></section>
+
+<section class="vz band" id="incearca"><div class="wrap">
+  <h2>Încercați: scrieți ca de pe telefon</h2>
+  <p class="lead">Fără diacritice, fără majuscule, fără punct. Site-ul îndreaptă textul înainte să apară. Corectura se face pe serverul protopopiatului, fără să trimită textul la servicii străine.</p>
+  <div class="cols">
+    <div><label for="brut"><b>Ce trimite preotul</b></label>
+      <textarea id="brut" rows="7">duminica dupa sfanta liturghie copiii au cantat colinde in biserica iar credinciosii le-au multumit</textarea></div>
+    <div><b>Ce apare pe site și în revistă</b><div class="rez" id="corect" aria-live="polite"></div>
+      <p class="demo">În demonstrație corectorul are un vocabular mic; varianta reală folosește un corector complet pentru limba română.</p></div>
+  </div>
+</div></section>
+
+<section class="vz band" id="intrebari"><div class="wrap">
+  <h2>Întrebările unui protopop</h2>
+  <div id="faq"></div>
+  <div class="pasi">
+    <div><b>I</b>Ne spuneți câte parohii are protopopiatul și ce capitole cere raportul anual.</div>
+    <div><b>II</b>Pregătim site-ul protopopiatului și adresele parohiilor, în câteva zile.</div>
+    <div><b>III</b>Trei luni de probă, fără plată. Rămâneți doar dacă preoții chiar îl folosesc.</div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">Protopopiatul la cheie · o propunere Candela Parohiei · aisib@proton.me<br><span style="color:#C9A063">Toate numele din această demonstrație sunt fictive.</span></div></footer>
+
+<script type="application/json" id="date">{"meta": {"nume": "Protopopiatul Valea Senină", "protopop": "Pr. protopop Ioan Demo", "revista": "Glasul Văii", "subtitlu": "Revista parohiilor din Protopopiatul Valea Senină"}, "parohii": {"sf-nicolae": {"nume": "Parohia Sfântul Nicolae", "localitate": "Valea Senină", "preot": "Pr. Mihail Demo"}, "sf-arhangheli": {"nume": "Parohia Sfinții Arhangheli", "localitate": "Dealu Frumos", "preot": "Pr. Gavriil Demo"}, "adormirea": {"nume": "Parohia Adormirea Maicii Domnului", "localitate": "Izvoarele", "preot": "Pr. Ştefan Demo"}, "sf-ilie": {"nume": "Parohia Sfântul Ilie", "localitate": "Piatra Albă", "preot": "Pr. Vasile Demo"}, "inaltarea": {"nume": "Parohia Înălțarea Domnului", "localitate": "Lunca Mare", "preot": "Pr. Andrei Demo"}}, "eticheta": {"liturgic": "Viața liturgică", "administrativ": "Gospodărire", "catehetic": "Cateheză", "cultural": "Cultură", "filantropic": "Filantropie", "publicistic": "Publicistică", "predica": "Cuvânt de învățătură", "anunt": "Anunț"}, "stiri": [{"parohie": "adormirea", "data": "2026-12-21", "categorie": "anunt", "revista": true, "titlu": "Masa de Crăciun pentru vârstnici", "imagine": "", "trimis": "in ziua a doua de craciun dupa sfanta liturghie parohia ofera o masa de sarbatoare pentru varstnicii singuri din sat. cine poate ajuta este rugat sa anunte la pangar", "corectat": "În ziua a doua de Crăciun după Sfânta Liturghie, parohia oferă o masă de sărbătoare pentru vârstnicii singuri din sat. Cine poate ajuta este rugat să anunțe la pangar.", "zi": "21 decembrie", "luna": 12}, {"parohie": "sf-nicolae", "data": "2026-12-20", "categorie": "filantropic", "revista": true, "titlu": "Colecta de haine pentru familiile nevoiașe", "imagine": "galerie-03-pridvor-iarna.jpg", "trimis": "in pridvorul bisericii am strans haine groase si incaltaminte pentru iarna. au fost ajutate 9 familii cu copii din parohie. colecta continua pana la boboteaza", "corectat": "În pridvorul bisericii am strâns haine groase și încălțăminte pentru iarnă. Au fost ajutate 9 familii cu copii din parohie. Colecta continuă până la Bobotează.", "zi": "20 decembrie", "luna": 12}, {"parohie": "inaltarea", "data": "2026-12-19", "categorie": "anunt", "revista": true, "titlu": "Spovedania copiilor", "imagine": "", "trimis": "sambata 19 decembrie de la ora 10 copiii sunt asteptati la spovedanie iar duminica se vor impartasi la sfanta liturghie", "corectat": "Sâmbătă 19 decembrie de la ora 10, copiii sunt așteptați la spovedanie, iar duminică se vor împărtăși la Sfânta Liturghie.", "zi": "19 decembrie", "luna": 12}, {"parohie": "inaltarea", "data": "2026-12-18", "categorie": "cultural", "revista": true, "titlu": "Seară de colinde în biserică", "imagine": "galerie-08-lumanari-2.jpg", "trimis": "vineri seara corul elevilor de la scoala din sat a sustinut un concert de colinde in biserica. au participat peste o suta de credinciosi. la final parintele a vorbit despre sensul colindului ca vestire a nasterii domnului", "corectat": "Vineri seara corul elevilor de la școala din sat a susținut un concert de colinde în biserică. Au participat peste o sută de credincioși. La final părintele a vorbit despre sensul colindului ca vestire a Nașterii Domnului.", "zi": "18 decembrie", "luna": 12}, {"parohie": "sf-nicolae", "data": "2026-12-17", "categorie": "anunt", "revista": true, "titlu": "Colindatul preotului cu icoana", "imagine": "", "trimis": "intre 20 si 23 decembrie preotul va merge cu icoana nasterii domnului pe la casele credinciosilor dupa programul afisat la pangar", "corectat": "Între 20 și 23 decembrie preotul va merge cu icoana Nașterii Domnului pe la casele credincioșilor după programul afișat la pangar.", "zi": "17 decembrie", "luna": 12}, {"parohie": "sf-ilie", "data": "2026-12-16", "categorie": "catehetic", "revista": true, "titlu": "Tinerii, la cercul de lectură", "imagine": "lumanare.jpg", "trimis": "in fiecare miercuri seara tinerii parohiei se aduna in sala parohiala la cercul de lectura. acum citim impreuna vietile sfintilor din luna decembrie si discutam ce ne spun astazi", "corectat": "În fiecare miercuri seara tinerii parohiei se adună în sala parohială la cercul de lectură. Acum citim împreună viețile sfinților din luna decembrie și discutăm ce ne spun astăzi.", "zi": "16 decembrie", "luna": 12}, {"parohie": "adormirea", "data": "2026-12-14", "categorie": "catehetic", "revista": true, "titlu": "Copiii pregătesc colindele", "imagine": "galerie-01-lumanari.jpg", "trimis": "in fiecare duminica dupa liturghie copiii vin la cateheza in sala parohiala. acum invatam colindele vechi ale satului de la bunicile care le mai stiu. in ajunul craciunului copiii vor colinda pe la casele oamenilor", "corectat": "În fiecare duminică după Liturghie copiii vin la cateheză în sala parohială. Acum învățăm colindele vechi ale satului de la bunicile care le mai știu. În Ajunul Crăciunului copiii vor colinda pe la casele oamenilor.", "zi": "14 decembrie", "luna": 12}, {"parohie": "adormirea", "data": "2026-12-13", "categorie": "predica", "revista": true, "titlu": "Așteptarea care ne face mai buni", "imagine": "cruce.jpg", "trimis": "postul craciunului nu este doar o oprire de la anumite mancaruri ci o vreme de asteptare. asteptam nasterea domnului asa cum asteapta o familie un copil. pregatim casa si pregatim inima. in aceste zile sa facem loc in inima noastra pentru cei de langa noi pentru un vecin singur pentru un copil care nu are ce sa primeasca de craciun. iesle se face din saracia noastra iar hristos nu se rusineaza sa se nasca acolo daca il primim cu dragoste", "corectat": "Postul Crăciunului nu este doar o oprire de la anumite mâncăruri, ci o vreme de așteptare. Așteptăm Nașterea Domnului așa cum așteaptă o familie un copil. Pregătim casa și pregătim inima. În aceste zile să facem loc în inima noastră pentru cei de lângă noi: pentru un vecin singur, pentru un copil care nu are ce să primească de Crăciun. Ieslea se face din sărăcia noastră, iar Hristos nu se rușinează să se nască acolo, dacă îl primim cu dragoste.", "zi": "13 decembrie", "luna": 12}, {"parohie": "sf-arhangheli", "data": "2026-12-12", "categorie": "filantropic", "revista": true, "titlu": "Daruri pentru bătrânii singuri din sat", "imagine": "galerie-06-cozonac.jpg", "trimis": "in postul craciunului tinerii din parohie au dus pachete cu alimente si cozonac la 23 de batrani singuri din sat. fiecare vizita a fost si un prilej de rugaciune si de vorba buna. am strans darurile timp de doua saptamani de la credinciosi", "corectat": "În Postul Crăciunului tinerii din parohie au dus pachete cu alimente și cozonac la 23 de bătrâni singuri din sat. Fiecare vizită a fost și un prilej de rugăciune și de vorbă bună. Am strâns darurile timp de două săptămâni de la credincioși.", "zi": "12 decembrie", "luna": 12}, {"parohie": "sf-ilie", "data": "2026-12-08", "categorie": "administrativ", "revista": true, "titlu": "Acoperișul turnului, refăcut înainte de iarnă", "imagine": "galerie-07-biserica-iarna.jpg", "trimis": "s-au incheiat lucrarile la acoperisul turnului bisericii. tabla veche a fost inlocuita iar jgheaburile au fost refacute. lucrarea a costat 18.400 lei si a fost platita din donatiile credinciosilor si cu sprijinul primariei. le multumim tuturor", "corectat": "S-au încheiat lucrările la acoperișul turnului bisericii. Tabla veche a fost înlocuită, iar jgheaburile au fost refăcute. Lucrarea a costat 18.400 lei și a fost plătită din donațiile credincioșilor și cu sprijinul primăriei. Le mulțumim tuturor.", "zi": "8 decembrie", "luna": 12}, {"parohie": "sf-arhangheli", "data": "2026-12-07", "categorie": "liturgic", "revista": true, "titlu": "Clopotul cel nou, binecuvântat", "imagine": "galerie-02-clopote.jpg", "trimis": "duminica dupa sfanta liturghie a fost binecuvantat clopotul cel nou al bisericii daruit de o familie din sat. clopotul va chema credinciosii la slujbe si va anunta praznicele", "corectat": "Duminică, după Sfânta Liturghie, a fost binecuvântat clopotul cel nou al bisericii dăruit de o familie din sat. Clopotul va chema credincioșii la slujbe și va anunța praznicele.", "zi": "7 decembrie", "luna": 12}, {"parohie": "sf-nicolae", "data": "2026-12-06", "categorie": "liturgic", "revista": true, "titlu": "Hramul bisericii, cu toată comunitatea", "imagine": "galerie-05-masa-hram.jpg", "trimis": "astazi am praznuit hramul bisericii noastre sfantul ierarh nicolae. sfanta liturghie a fost savarsita de un sobor de cinci preoti iar strana a fost tinuta de corul parohiei. dupa slujba credinciosii au ramas la masa de hram pregatita de femeile din parohie. multumim tuturor celor care au ajutat", "corectat": "Astăzi am prăznuit hramul bisericii noastre Sfântul Ierarh Nicolae. Sfânta Liturghie a fost săvârșită de un sobor de cinci preoți, iar strana a fost ținută de corul parohiei. După slujbă, credincioșii au rămas la masa de hram pregătită de femeile din parohie. Mulțumim tuturor celor care au ajutat.", "zi": "6 decembrie", "luna": 12}], "program": {"sf-nicolae": ["Sâmbătă 19 dec, 17:00: Vecernia", "Duminică 20 dec, 9:00: Utrenia și Sfânta Liturghie", "Joi 24 dec, 9:00: Ceasurile Împărătești"], "sf-arhangheli": ["Duminică 20 dec, 9:30: Sfânta Liturghie", "Miercuri 23 dec, 18:00: Taina Sfântului Maslu"], "adormirea": ["Duminică 20 dec, 10:00: Sfânta Liturghie", "Joi 24 dec, 16:00: Vecernia și colindul copiilor"], "sf-ilie": ["Duminică 20 dec, 9:00: Sfânta Liturghie (program schimbat azi)", "Vineri 25 dec, 9:00: Sfânta Liturghie"], "inaltarea": ["Duminică 20 dec, 10:00: Sfânta Liturghie", "Vineri 25 dec, 10:00: Sfânta Liturghie"]}, "circulare": [{"data": "18 dec", "titlu": "Programul spovedaniei pentru preoți, în Postul Crăciunului", "text": "Părinții sunt rugați să vină la duhovnicul protopopiatului, la Valea Senină, marți 22 decembrie, între orele 10 și 14.", "citit": 16, "din": 18}, {"data": "10 dec", "titlu": "Situațiile pentru sfârșitul de an", "text": "Raportul anual de activitate se trimite până la 15 ianuarie. Din acest an, fiecare parohie îl poate genera din site și îl completează doar unde e nevoie.", "citit": 18, "din": 18}, {"data": "2 dec", "titlu": "Colecta pentru familiile afectate de inundații", "text": "Colecta se face în toate parohiile în duminica de 13 decembrie. Sumele se predau la protopopiat cu proces-verbal.", "citit": 17, "din": 18}], "asteptare": [{"parohie": "sf-ilie", "titlu": "Strângere de fonduri pentru clopot", "text": "Începem o strângere de fonduri pentru un clopot nou. Contul parohiei este afișat la pangar.", "alerta": "conține «strângere de fonduri»"}, {"parohie": "adormirea", "titlu": "Concert la căminul cultural", "text": "Duminică după Liturghie, copiii vor susține un concert de colinde la căminul cultural.", "alerta": ""}], "alerte": [["Orice știre care pomenește bani, colecte sau strângeri de fonduri", "o vedeți înainte de publicare"], ["Orice schimbare a programului slujbelor", "mesaj imediat pe telefon"], ["O parohie care n-a trimis nimic de 30 de zile", "o listă la începutul lunii"], ["Cuvintele pe care le alegeți dumneavoastră (de exemplu «presă», «conflict», «accident»)", "mesaj imediat"]], "taine": {"sf-nicolae": {"botezuri": 14, "cununii": 6, "inmormantari": 11}, "sf-arhangheli": {"botezuri": 9, "cununii": 4, "inmormantari": 13}, "adormirea": {"botezuri": 7, "cununii": 3, "inmormantari": 9}, "sf-ilie": {"botezuri": 5, "cununii": 2, "inmormantari": 8}, "inaltarea": {"botezuri": 11, "cununii": 5, "inmormantari": 7}}, "lucrari": {"sf-nicolae": [{"lucrare": "Instalația electrică a bisericii", "tinta": 12000, "strans": 12400, "cheltuit": 12000, "stare": "terminată în martie"}, {"lucrare": "Gardul cimitirului, latura dinspre drum", "tinta": 6500, "strans": 6500, "cheltuit": 6180, "stare": "terminată în octombrie"}, {"lucrare": "Pictura pridvorului", "tinta": 20000, "strans": 8350, "cheltuit": 0, "stare": "strângem în continuare"}]}, "intrebari": [["Cât timp le ia preoților?", "Cât să scrie un mesaj: câteva rânduri și o fotografie, trimise prin e-mail de pe telefon. Nu au parole, nu învață un program nou. Diacriticele și punctuația le pune site-ul."], ["Ce fac cu preoții care nu se descurcă deloc cu tehnologia?", "Pot dicta știrea unui cântăreț, unui copil sau unui credincios care trimite e-mailul în numele lor. Știrea apare tot sub numele parohiei."], ["Cine răspunde de ce se publică?", "Protopopiatul. Dumneavoastră alegeți: știrile apar direct, cu dreptul de a le retrage oricând, sau trec întâi prin aprobarea dumneavoastră. Cele cu bani sau cu cuvintele alese de dumneavoastră vă sunt arătate întâi."], ["Ce primește episcopia?", "O imagine vie a protopopiatului: pagina cu știrile tuturor parohiilor, revista lunii, gata de tipar, și rapoartele anuale la timp, pe aceleași capitole."], ["De ce nu ajunge Facebook sau grupul de WhatsApp?", "Pe Facebook știrile se pierd în câteva zile și nu se pot strânge într-un raport sau într-o revistă. Grupul de WhatsApp amestecă lucrurile importante cu cele mărunte, iar mesajele rămân în telefoanele tuturor. Aici, comunicările protopopiatului stau într-un singur loc, ordonate și căutabile, iar cele pentru preoți le văd doar preoții cu cont."], ["Sunt în siguranță comunicările pentru preoți?", "Pagina preoților se deschide doar cu contul fiecăruia, prin conexiune criptată, pe un server cu copii de siguranță zilnice. Nicio circulară nu rămâne în telefoane, nu se poate da mai departe dintr-un grup și se poate retrage oricând. Ca la orice sistem, siguranța depinde și de parole: de aceea preoții intră cu un link primit pe e-mail, nu cu parole de ținut minte."], ["Unde stau datele?", "Pe serverul protopopiatului, nu la terți: textele nu sunt trimise la servicii străine pentru corectură sau statistică. Protopopiatul rămâne proprietarul site-ului și al tuturor textelor."], ["Cât costă?", "30 de lei pe parohie pe lună în țară (10 € pe parohie în afara țării), pe o singură factură a protopopiatului. Primele trei luni costă jumătate. Pagina protopopiatului, revista și rapoartele sunt incluse."]], "revista": ["img/revista-1.jpg", "img/revista-2.jpg", "img/revista-3.jpg", "img/revista-4.jpg", "img/revista-5.jpg", "img/revista-6.jpg", "img/revista-7.jpg", "img/revista-8.jpg"], "raport": {"sf-nicolae": [{"sect": "Viața liturgică", "it": ["6 ianuarie: La Bobotează am săvârșit slujba Aghesmei Mari la troița din centrul satului cu participarea a peste două sute de credincioși.", "12 aprilie: Slujba Învierii a adunat toată comunitatea. Am împărțit Paștile la peste trei sute de credincioși.", "6 decembrie: Astăzi am prăznuit hramul bisericii noastre Sfântul Ierarh Nicolae. Sfânta Liturghie a fost săvârșită de un sobor de cinci preoți, iar strana a fost ținută de corul parohiei. După slujbă, credincioșii au rămas la masa de hram pregătită de femeile din parohie. Mulțumim tuturor celor care au ajutat."]}, {"sect": "Activitatea administrativ-gospodărească", "it": ["20 martie: S-a înlocuit instalația electrică din biserică și s-au montat corpuri de iluminat noi. Costul a fost de 12.000 lei din donații.", "5 octombrie: Am refăcut gardul cimitirului pe latura dinspre drum cu ajutorul voluntarilor din parohie."]}, {"sect": "Activitatea catehetică și educațională", "it": ["15 februarie: Am început întâlnirile de cateheză pentru tineri în fiecare sâmbătă seara în sala parohială. Vin 14 tineri.", "20 iulie: 27 de copii din parohie au participat la tabăra de vară organizată de protopopiat timp de patru zile."]}, {"sect": "Activitatea culturală", "it": ["24 mai: De Ziua Eroilor am săvârșit parastasul la Monumentul Eroilor împreună cu elevii școlii și cu primăria."]}, {"sect": "Activitatea social-filantropică", "it": ["10 septembrie: La începutul anului școlar am dăruit ghiozdane și rechizite pentru 15 elevi din familii cu posibilități reduse.", "20 decembrie: În pridvorul bisericii am strâns haine groase și încălțăminte pentru iarnă. Au fost ajutate 9 familii cu copii din parohie. Colecta continuă până la Bobotează."]}, {"sect": "Articole publicate", "it": ["21 noiembrie: Am publicat în revista protopopiatului un articol despre rugăciunea în familie."]}], "sf-arhangheli": [{"sect": "Viața liturgică", "it": ["7 decembrie: Duminică, după Sfânta Liturghie, a fost binecuvântat clopotul cel nou al bisericii dăruit de o familie din sat. Clopotul va chema credincioșii la slujbe și va anunța praznicele."]}, {"sect": "Activitatea administrativ-gospodărească", "it": []}, {"sect": "Activitatea catehetică și educațională", "it": []}, {"sect": "Activitatea culturală", "it": []}, {"sect": "Activitatea social-filantropică", "it": ["12 decembrie: În Postul Crăciunului tinerii din parohie au dus pachete cu alimente și cozonac la 23 de bătrâni singuri din sat. Fiecare vizită a fost și un prilej de rugăciune și de vorbă bună. Am strâns darurile timp de două săptămâni de la credincioși."]}, {"sect": "Articole publicate", "it": []}], "adormirea": [{"sect": "Viața liturgică", "it": []}, {"sect": "Activitatea administrativ-gospodărească", "it": []}, {"sect": "Activitatea catehetică și educațională", "it": ["14 decembrie: În fiecare duminică după Liturghie copiii vin la cateheză în sala parohială. Acum învățăm colindele vechi ale satului de la bunicile care le mai știu. În Ajunul Crăciunului copiii vor colinda pe la casele oamenilor."]}, {"sect": "Activitatea culturală", "it": []}, {"sect": "Activitatea social-filantropică", "it": []}, {"sect": "Articole publicate", "it": []}], "sf-ilie": [{"sect": "Viața liturgică", "it": []}, {"sect": "Activitatea administrativ-gospodărească", "it": ["8 decembrie: S-au încheiat lucrările la acoperișul turnului bisericii. Tabla veche a fost înlocuită, iar jgheaburile au fost refăcute. Lucrarea a costat 18.400 lei și a fost plătită din donațiile credincioșilor și cu sprijinul primăriei. Le mulțumim tuturor."]}, {"sect": "Activitatea catehetică și educațională", "it": ["16 decembrie: În fiecare miercuri seara tinerii parohiei se adună în sala parohială la cercul de lectură. Acum citim împreună viețile sfinților din luna decembrie și discutăm ce ne spun astăzi."]}, {"sect": "Activitatea culturală", "it": []}, {"sect": "Activitatea social-filantropică", "it": []}, {"sect": "Articole publicate", "it": []}], "inaltarea": [{"sect": "Viața liturgică", "it": []}, {"sect": "Activitatea administrativ-gospodărească", "it": []}, {"sect": "Activitatea catehetică și educațională", "it": []}, {"sect": "Activitatea culturală", "it": ["18 decembrie: Vineri seara corul elevilor de la școala din sat a susținut un concert de colinde în biserică. Au participat peste o sută de credincioși. La final părintele a vorbit despre sensul colindului ca vestire a Nașterii Domnului."]}, {"sect": "Activitatea social-filantropică", "it": []}, {"sect": "Articole publicate", "it": []}]}, "expresii": {"sfantul ierarh nicolae": "Sfântul Ierarh Nicolae", "sfanta liturghie": "Sfânta Liturghie", "postul craciunului": "Postul Crăciunului", "ajunul craciunului": "Ajunul Crăciunului", "nasterii domnului": "Nașterii Domnului", "slujba invierii": "slujba Învierii", "aghesmei mari": "Aghesmei Mari", "ziua eroilor": "Ziua Eroilor", "monumentul eroilor": "Monumentul Eroilor", "dupa liturghie": "după Liturghie", "de vorba buna": "de vorbă bună", "pentru iarna": "pentru iarnă", "colecta continua": "colecta continuă", "din biserica": "din biserică", "in biserica": "în biserică", "fiecare duminica": "fiecare duminică", "la cateheza": "la cateheză", "am impartit pastile": "am împărțit Paștile", "dupa slujba": "după slujbă,", "nasterea domnului": "Nașterea Domnului", "anumite mancaruri ci": "anumite mâncăruri, ci", "de langa noi pentru un vecin singur pentru un copil": "de lângă noi: pentru un vecin singur, pentru un copil", "pregatim casa si pregatim inima": "pregătim casa și pregătim inima", "duminica dupa sfanta liturghie": "duminică, după Sfânta Liturghie,", "dupa sfanta liturghie parohia": "după Sfânta Liturghie, parohia", "de la ora 10 copiii": "de la ora 10, copiii", "acolo daca": "acolo, dacă", "o masa de": "o masă de", "doua saptamani": "două săptămâni", "doua sute": "două sute", "de lectura": "de lectură", "de vara": "de vară"}, "cuvinte": {"astazi": "astăzi", "praznuit": "prăznuit", "savarsita": "săvârșită", "savarsit": "săvârșit", "preoti": "preoți", "tinuta": "ținută", "dupa": "după", "credinciosii": "credincioșii", "credinciosi": "credincioși", "credinciosilor": "credincioșilor", "pregatita": "pregătită", "multumim": "mulțumim", "in": "în", "si": "și", "batrani": "bătrâni", "rugaciune": "rugăciune", "rugaciunea": "rugăciunea", "strans": "strâns", "saptamani": "săptămâni", "invatam": "învățăm", "stiu": "știu", "incheiat": "încheiat", "lucrarile": "lucrările", "acoperisul": "acoperișul", "inlocuita": "înlocuită", "inlocuit": "înlocuit", "refacute": "refăcute", "refacut": "refăcut", "platita": "plătită", "donatiile": "donațiile", "donatii": "donații", "primariei": "primăriei", "primaria": "primăria", "scoala": "școala", "scolii": "școlii", "scolar": "școlar", "sustinut": "susținut", "suta": "sută", "parintele": "părintele", "incaltaminte": "încălțăminte", "pana": "până", "troita": "troița", "inceput": "început", "inceputul": "începutul", "intalnirile": "întâlnirile", "sambata": "sâmbătă", "instalatia": "instalația", "electrica": "electrică", "toata": "toată", "impreuna": "împreună", "tabara": "tabăra", "organizata": "organizată", "daruit": "dăruit", "posibilitati": "posibilități", "craciunului": "Crăciunului", "nicolae": "Nicolae", "liturghie": "Liturghie", "intalnire": "întâlnire", "ramas": "rămas", "vizita": "vizită", "parohiala": "parohială", "boboteaza": "Bobotează", "cateheza": "cateheză", "mancaruri": "mâncăruri", "asteptare": "așteptare", "asteptam": "așteptăm", "asteapta": "așteaptă", "pregatim": "pregătim", "langa": "lângă", "craciun": "Crăciun", "saracia": "sărăcia", "hristos": "Hristos", "rusineaza": "rușinează", "iesle": "ieslea", "binecuvantat": "binecuvântat", "anunta": "anunța", "anunte": "anunțe", "sfintilor": "sfinților", "vietile": "viețile", "discutam": "discutăm", "intre": "între", "impartasi": "împărtăși", "varstnicii": "vârstnicii", "sarbatoare": "sărbătoare", "ofera": "oferă", "afisat": "afișat", "daca": "dacă", "il": "îl", "asa": "așa", "sa": "să", "primeasca": "primească", "asteptati": "așteptați", "noastra": "noastră", "nasca": "nască", "duminica": "duminică", "aduna": "adună", "inima": "inima"}}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('date').textContent);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=D.parohii;
+const VZ=[['acasa','Știrile'],['revista','Revista'],['raport','Raportul anual'],['panou','Panoul protopopului'],['taine','Evidența Tainelor'],['oglinda','Oglinda parohiei'],['adeverinte','Adeverințe'],['preoti','Doar pentru preoți'],['incearca','Încercați corectura'],['intrebari','Întrebări și pași']];
+$('#nav').innerHTML=VZ.map(([id,t])=>`<a href="#${id}" data-v="${id}">${t}</a>`).join('');
+function arata(){const h=(location.hash||'#acasa').slice(1);const id=VZ.some(v=>v[0]===h)?h:'acasa';
+  document.querySelectorAll('section.vz').forEach(s=>s.classList.toggle('on',s.id===id));
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===id));}
+addEventListener('hashchange',()=>{arata();$('nav.cap').scrollIntoView({block:'start'})});arata();
+
+scrollTo(0,0);if(location.search.includes('ecran')){document.querySelector('header.slim').style.display='none';document.querySelector('nav.cap').style.position='static';}
+
+// știri
+let fil='toate';
+function stiri(){
+  const keys=['toate',...Object.keys(P)];
+  $('#filtre').innerHTML=keys.map(k=>`<button data-k="${k}" class="${k===fil?'ales':''}">${k==='toate'?'Toate parohiile':esc(P[k].localitate)}</button>`).join('');
+  $('#stiri').innerHTML=D.stiri.filter(s=>fil==='toate'||s.parohie===fil).map(s=>`<article class="card">
+    ${s.imagine?`<div class="poza" style="background-image:url('img/${esc(s.imagine)}')"></div>`:''}
+    <div class="in"><div class="kick">${esc(D.eticheta[s.categorie])} · <span class="data">${esc(s.zi)}</span></div>
+    <h3>${esc(s.titlu)}</h3><div class="kick"><i>${esc(P[s.parohie].nume)}, ${esc(P[s.parohie].localitate)}</i></div>
+    <p style="margin:.5em 0 0">${esc(s.corectat)}</p></div></article>`).join('');
+}
+$('#filtre').addEventListener('click',e=>{const b=e.target.closest('button');if(b){fil=b.dataset.k;stiri();}});stiri();
+
+// revista
+$('#faRevista').addEventListener('click',()=>{
+  const pr=$('#prog');pr.hidden=false;const bar=pr.firstElementChild;bar.style.width='0';$('#foi').innerHTML='';
+  const n=D.stiri.filter(s=>s.revista).length,np=new Set(D.stiri.filter(s=>s.revista).map(s=>s.parohie)).size;
+  $('#revStare').textContent=`Se așază ${n} articole din ${np} parohii…`;
+  requestAnimationFrame(()=>bar.style.width='100%');
+  setTimeout(()=>{$('#revStare').textContent=`Gata: «${D.meta.revista}», decembrie 2026, ${D.revista.length} pagini, PDF de tipar. Glisați prin pagini.`;
+    $('#foi').innerHTML=D.revista.map((src,i)=>`<img src="${esc(src)}" alt="Pagina ${i+1} a revistei" loading="lazy">`).join('');},1700);
+});
+
+// raport
+$('#parRap').innerHTML=Object.entries(P).map(([k,p])=>`<option value="${k}">${esc(p.nume)}, ${esc(p.localitate)}</option>`).join('');
+$('#faRaport').addEventListener('click',()=>{
+  const k=$('#parRap').value,p=P[k],R=D.raport[k],tot=R.reduce((a,s)=>a+s.it.length,0);
+  const rom=['I','II','III','IV','V','VI'];
+  $('#rapDoc').innerHTML=`<div class="doc"><b>${esc(D.meta.nume.toUpperCase())}</b><br><b>${esc(p.nume.toUpperCase())}, ${esc(p.localitate.toUpperCase())}</b>
+  <h3 style="text-align:center;margin:18px 0 2px;color:#14234A">RAPORT DE ACTIVITATE PASTORALĂ PE ANUL 2026</h3>
+  <p style="text-align:center;margin:0 0 10px"><i>întocmit de ${esc(p.preot)}, paroh</i></p><h4>Sfintele Taine și ierurgii</h4><p>Botezuri: ${D.taine[k].botezuri} · Cununii: ${D.taine[k].cununii} · Înmormântări: ${D.taine[k].inmormantari}</p>
+  ${R.map((s,i)=>`<h4>${rom[i]}. ${esc(s.sect)}</h4>${s.it.length?`<ul>${s.it.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:`<p class="gol">Nu s-au consemnat activități. Se completează de mână.</p>`}`).join('')}
+  <p style="margin-top:18px"><i>${tot} activități preluate din site. Documentul se descarcă în Word, pentru completare și semnătură.</i></p></div>`;
+});
+$('#faRaport').click();
+
+// panou
+function coada(){
+  $('#coada').innerHTML=D.asteptare.length?D.asteptare.map((s,i)=>`<div class="card" style="margin:8px 0"><div class="in">
+    <div class="kick">${esc(P[s.parohie].localitate)} ${s.alerta?`· <span class="tag">${esc(s.alerta)}</span>`:''}</div>
+    <h3>${esc(s.titlu)}</h3><p style="margin:.3em 0 .7em">${esc(s.text)}</p>
+    <button data-i="${i}" data-a="ok" class="ales">Aprobă</button> <button data-i="${i}" data-a="nu">Nu se publică</button></div></div>`).join('')
+    :'<p class="ok">Nimic de aprobat. Toate știrile au fost văzute.</p>';
+}
+$('#coada').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  const s=D.asteptare.splice(+b.dataset.i,1)[0];coada();
+  $('#coada').insertAdjacentHTML('afterbegin',`<p class="${b.dataset.a==='ok'?'ok':'nu'}">«${esc(s.titlu)}»: ${b.dataset.a==='ok'?'publicată':'oprită; parohia primește un mesaj'}.</p>`);});
+coada();
+$('#alerte').innerHTML=D.alerte.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
+$('#program').innerHTML=Object.entries(D.program).map(([k,l])=>`<details><summary>${esc(P[k].localitate)}</summary><ul>${l.map(x=>`<li${/schimbat/.test(x)?' class="nu"':''}>${esc(x)}</li>`).join('')}</ul></details>`).join('');
+const cnt={};D.stiri.forEach(s=>cnt[s.parohie]=(cnt[s.parohie]||0)+1);
+$('#trimis').innerHTML=Object.entries(P).map(([k,p])=>`<tr><td>${esc(p.nume)}</td><td class="n">${cnt[k]||0}</td><td>${cnt[k]?'<span class="ok">a trimis</span>':'<span class="nu">încă nimic</span>'}</td></tr>`).join('');
+
+
+// evidența Tainelor
+const T=D.taine,lun=['ian','feb','mar','apr','mai','iun','iul','aug','sep','oct','nov','dec'];
+const tipuri=[['botezuri','Botez'],['cununii','Cununie'],['inmormantari','Înmormântare']];
+function taineTab(){$('#taineTab').innerHTML=Object.entries(P).map(([k,p])=>`<tr><td>${esc(p.nume)}</td>${tipuri.map(([t])=>`<td class="n">${T[k][t]}</td>`).join('')}</tr>`).join('');
+  $('#tainePlus').innerHTML=tipuri.map(([t,n])=>`<button data-t="${t}"><b>${T['sf-nicolae'][t]}</b><span>+ ${n} (apăsați după slujbă)</span></button>`).join('');}
+$('#tainePlus').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;T['sf-nicolae'][b.dataset.t]++;taineTab();
+  $('#taineMsg').textContent='Consemnat. Numărul intră singur în raportul anual și în Oglinda parohiei.';oglinda();});
+// oglinda
+function oglinda(){const t=T['sf-nicolae'],ls=D.lucrari['sf-nicolae'],stiri=D.stiri.filter(s=>s.parohie==='sf-nicolae').length+8;
+  const lei=n=>n.toLocaleString('ro-RO')+' lei';
+  const cifre=[[stiri,'știri publicate'],[t.botezuri,'botezuri'],[t.cununii,'cununii'],[t.inmormantari,'înmormântări'],[9,'familii ajutate']];
+  $('#ogCifre').innerHTML=cifre.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+  $('#ogLucrari').innerHTML=ls.map(l=>`<div class="lucr"><b>${esc(l.lucrare)}</b> <small>· ${esc(l.stare)}</small>
+    <div class="bara"><i style="width:${Math.min(100,Math.round(l.strans/l.tinta*100))}%"></i></div>
+    <small>Strâns: ${lei(l.strans)} din ${lei(l.tinta)} · cheltuit: ${lei(l.cheltuit)}</small></div>`).join('');
+  const text=`Anul 2026 în Parohia Sfântul Nicolae, Valea Senină: ${t.botezuri} botezuri, ${t.cununii} cununii, instalația electrică și gardul cimitirului refăcute din darurile credincioșilor. Vedeți ce s-a făcut cu fiecare leu.`;
+  $('#shWa').href='https://wa.me/?text='+encodeURIComponent(text);
+  $('#shFb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent('https://example.org/oglinda-parohiei-demo');
+  $('#cardSh').innerHTML=`<div class="p"></div><div class="t"><b>Anul 2026 în Parohia Sfântul Nicolae</b><span>${t.botezuri} botezuri · ${t.cununii} cununii · 2 lucrări terminate din darurile dumneavoastră</span><span style="color:#8A6524">Vedeți ce s-a făcut cu fiecare leu →</span></div>`;}
+taineTab();oglinda();
+
+
+// adeverințe (aceeași logică cu generatorul din aplicația de omiletică)
+const CAMPURI={botez:[['sex','Sexul','sel'],['nume','Numele botezatului','Maria Popescu'],['data_nasterii','Data nașterii','3 martie 2019'],['parinti','Părinții','Ion și Elena Popescu'],['data_eveniment','Data botezului','14 aprilie 2019'],['nasi','Nașii (opțional)','Vasile și Ana Ionescu'],['nr_registru','Nr. în registru (opțional)','12/2019'],['scop','Scopul (opțional)','înscrierea la școală']],
+ cununie:[['mire','Mirele','Mihai Marinescu'],['mireasa','Mireasa','Ioana Marinescu'],['data_eveniment','Data cununiei','21 iunie 2025'],['nasi','Nașii (opțional)','Mihai și Laura Dobre'],['nr_registru','Nr. în registru (opțional)','7/2025'],['scop','Scopul (opțional)','dosarul de nași']]};
+let adTip='botez';
+function adCampuri(){$('#adCampuri').innerHTML=CAMPURI[adTip].map(([k,l,v])=>k==='sex'?`<label class="camp"><span>${l}</span><select data-k="sex"><option value="F">feminin</option><option value="M">masculin</option></select></label>`:`<label class="camp"><span>${esc(l)}</span><input data-k="${k}" value="${esc(v)}"></label>`).join('');adGen();}
+function anul(x){const m=String(x||'').match(/(1[89][0-9]{2}|20[0-9]{2})/);return m?+m[1]:null;}
+function adGen(){const d={};document.querySelectorAll('#adCampuri [data-k]').forEach(i=>d[i.dataset.k]=i.value.trim());
+  const g=k=>d[k]||'....................',loc='Biserica Sfântul Nicolae din Valea Senină',azi='4 decembrie 2026';let p1,p2;
+  if(adTip==='botez'){const f=d.sex==='F',W=(a,b)=>f?b:a,minor=(anul(d.data_nasterii)?2026-anul(d.data_nasterii):99)<18;
+    p1=`Prin prezenta se adeverește că ${minor?'':W('domnul ','doamna ')}${g('nume')}, ${W('născut','născută')} la data de ${g('data_nasterii')}, ${W('fiul','fiica')} lui ${g('parinti')}, a fost ${W('botezat','botezată')} în credința ortodoxă în ${loc} în data de ${g('data_eveniment')}${d.nasi?`, având ca nași de botez pe ${d.nasi}`:''}${d.nr_registru?`, fiind ${W('înscris','înscrisă')} în Registrul botezaților la nr. ${d.nr_registru}`:''}.`;
+    const yn=anul(d.data_nasterii),varsta=yn?2026-yn:null;
+    p2=`Prezenta adeverință s-a eliberat ${varsta!==null&&varsta<18?'la cererea părinților / reprezentantului legal':`la cererea ${W('sus-numitului','sus-numitei')}`}${d.scop?`, spre a-i servi la ${d.scop}`:''}.`;}
+  else{p1=`Prin prezenta se adeverește că domnul ${g('mire')} și doamna ${g('mireasa')} au fost cununați în credința ortodoxă în ${loc} în data de ${g('data_eveniment')}${d.nasi?`, având-i ca nași de cununie pe ${d.nasi}`:''}.${d.nr_registru?` Înscriși în registrul celor cununați la nr. ${d.nr_registru}.`:''}`;
+    p2=`Prezenta adeverință s-a eliberat la cererea sus-numiților${d.scop?`, spre a le servi la ${d.scop}`:''}.`;}
+  $('#adDoc').innerHTML=`<div style="text-align:center;color:#B8892E">✝</div><b>${esc(D.meta.nume.toUpperCase())}</b><br><b>PAROHIA SFÂNTUL NICOLAE, VALEA SENINĂ</b><p>Nr. 118 / ${azi}</p>
+   <h3 style="text-align:center;letter-spacing:.2em;color:#14234A">ADEVERINȚĂ</h3><p style="text-indent:2em;text-align:justify">${esc(p1)}</p><p style="text-indent:2em">${esc(p2)}</p>
+   <p>Valea Senină, ${azi}</p><p style="text-align:right"><b>Paroh,</b><br>Pr. Mihail Demo<br><i>(semnătura și ștampila)</i><br><b>L.S.</b></p>
+   <p class="kick">Se descarcă în Word, gata de tipărit. Toate numele sunt de exemplu.</p>`;}
+$('#adForm').addEventListener('click',e=>{const b=e.target.closest('button[data-tip]');if(!b)return;adTip=b.dataset.tip;document.querySelectorAll('#adForm button[data-tip]').forEach(x=>x.classList.toggle('ales',x===b));adCampuri();});
+$('#adForm').addEventListener('input',adGen);adCampuri();
+
+// preoți
+$('#intra').addEventListener('click',()=>{$('#lacat').hidden=true;const c=$('#circ');c.hidden=false;
+  c.innerHTML=`<p class="kick">Intrat ca: Pr. Mihail Demo · Parohia Sfântul Nicolae</p>`+D.circulare.map(x=>`<div class="card" style="margin:10px 0"><div class="in">
+  <div class="kick"><span class="data">${esc(x.data)}</span> · de la protopopiat</div><h3>${esc(x.titlu)}</h3><p style="margin:.3em 0">${esc(x.text)}</p>
+  <div class="kick">Citită de ${x.citit} din ${x.din} preoți</div></div></div>`).join('');});
+
+// corectorul (aceleași reguli ca pe server)
+const L='\\p{L}';
+const potr=(m,b)=>/^\p{Lu}/u.test(m)&&/^\p{Ll}/u.test(b)?b[0].toUpperCase()+b.slice(1):b;
+function corecteaza(t){
+  t=t.split(/\s+/).join(' ').trim();
+  for(const [g,b] of Object.entries(D.expresii)){t=t.replace(new RegExp(`(?<!${L})${g.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}(?!${L})`,'giu'),m=>potr(m,b));}
+  t=t.replace(/\p{L}+/gu,m=>potr(m,D.cuvinte[m.toLowerCase()]??m));
+  t=t.replace(/(?<![,;:])\s+iar(?!\p{L})/gu,', iar').replace(/\s+([,.;:!?])/g,'$1');
+  if(t&&!/[.!?]$/.test(t))t+='.';
+  return t.replace(/(^|[.!?]\s+)(\p{Ll})/gu,(m,a,b)=>a+b.toUpperCase());
+}
+function marcheaza(v,n){const a=v.split(/\s+/);return n.split(' ').map((w,i)=>w===a[i]?esc(w):`<mark>${esc(w)}</mark>`).join(' ');}
+function corectura(){const v=$('#brut').value;$('#corect').innerHTML=v.trim()?marcheaza(v.trim().split(/\s+/).join(' '),corecteaza(v)):'';}
+Object.assign(D.cuvinte,{cantat:'cântat',multumit:'mulțumit',fost:'fost'});
+$('#brut').addEventListener('input',corectura);corectura();
+
+// întrebări
+$('#faq').innerHTML=D.intrebari.map(([q,a],i)=>`<details${i<2?' open':''}><summary>${esc(q)}</summary><p style="margin-top:0">${esc(a)}</p></details>`).join('');
+}
+</script>
+</body>
+</html>
