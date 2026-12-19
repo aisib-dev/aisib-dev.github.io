@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Site pentru parohia dumneavoastră: filmul</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --fildes:#F4F0E8; --purpuriu:#8E0E22; --aur:#B08A42; --lapis:#162648;
+    --cerneala:#23201c; --sters:#5b5750;
+  }
+  html{font-size:18px}
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--fildes); color:var(--cerneala);
+    font:1.05rem/1.68 "Nunito Sans",system-ui,sans-serif;
+    background-image:linear-gradient(rgba(176,138,66,.07) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(176,138,66,.07) 1px,transparent 1px);
+    background-size:64px 64px;
+  }
+  .foaie{max-width:900px;margin:0 auto;padding:2.6rem 1.2rem 4rem}
+  h1{
+    font-family:"EB Garamond",Georgia,serif; color:var(--purpuriu);
+    font-size:2.6rem; line-height:1.15; margin:0 0 .4rem; font-weight:600;
+    letter-spacing:-.012em;
+  }
+  .sub{color:var(--lapis); font-size:1.12rem; margin:0 0 1.4rem}
+  .romb{display:flex;align-items:center;gap:.6rem;margin:1.6rem 0;color:var(--aur)}
+  .romb::before,.romb::after{content:"";height:1px;background:var(--aur);flex:1;opacity:.5}
+  .romb span{font-size:.75rem}
+  video{width:100%;height:auto;display:block;border-radius:10px;
+        box-shadow:0 10px 34px rgba(22,38,72,.17); background:#000}
+  .insigna{
+    display:inline-block;border:1px solid var(--aur);color:var(--aur);
+    border-radius:999px;padding:.26rem .8rem;font-size:.74rem;
+    letter-spacing:.09em;text-transform:uppercase;font-weight:700;margin-bottom:1rem;
+  }
+  h2{font-family:"EB Garamond",Georgia,serif;color:var(--lapis);
+     font-size:1.6rem;margin:2.2rem 0 .5rem;font-weight:600}
+  ul{padding-left:1.1rem;margin:.5rem 0}
+  li{margin:.42rem 0}
+  a{color:var(--purpuriu)}
+  .butoane{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.6rem 0 .4rem}
+  .buton{
+    display:inline-block;background:var(--purpuriu);color:#fff;text-decoration:none;
+    padding:.72rem 1.25rem;border-radius:8px;font-weight:700;font-size:1rem;
+  }
+  .buton.alt{background:transparent;color:var(--lapis);border:1.5px solid var(--lapis)}
+  footer{margin-top:2.6rem;color:var(--sters);font-size:.9rem;border-top:1px solid rgba(176,138,66,.35);padding-top:1rem}
+  @media(max-width:620px){html{font-size:16.5px} h1{font-size:2rem}}
+</style>
+</head>
+<body>
+<div class="foaie">
+  <span class="insigna">Parohia din film este închipuită</span>
+  <h1>Site pentru parohia dumneavoastră</h1>
+  <p class="sub">Ce vede credinciosul și ce aveți de făcut. Patru minute.</p>
+
+  <video controls preload="metadata" poster="poster.jpg" playsinline>
+    <source src="site-parohie.mp4" type="video/mp4">
+    Browserul dumneavoastră nu poate reda filmul.
+    <a href="site-parohie.mp4">Descărcați-l aici</a>.
+  </video>
+
+  <div class="romb"><span>&#9670;</span></div>
+
+  <h2>Pe scurt</h2>
+  <ul>
+    <li><strong>Nu vă trebuie calculator.</strong> Tot ce are preotul de făcut se face de pe telefon,
+        din panoul parohiei: un anunț, o fotografie, o schimbare de program.</li>
+    <li><strong>Programul slujbelor se scrie o singură dată.</strong> Posturile, praznicele și
+        Săptămâna Mare se așază singure, an de an.</li>
+    <li><strong>Pomelnicele ajung la preot gata de tipărit</strong>, iar intrările se șterg singure
+        după 40 de zile.</li>
+    <li>Cinci minute pe săptămână: un anunț și, când e cazul, o schimbare în program.</li>
+  </ul>
+
+  <h2>Pe ce este făcut</h2>
+  <p>Site-ul este făcut pe <a href="https://wordpress.org" rel="noopener">WordPress</a>, platforma
+     liberă și gratuită pe care se țin astăzi milioane de site-uri. Parohia nu rămâne legată de noi:
+     site-ul este al ei, se mută oriunde și îl poate continua oricine se pricepe la WordPress.</p>
+  <p>Cele două module care fac rânduiala bisericească (programul slujbelor, calendarul ortodox cu
+     Pascalia, pomelnicele, programările pentru Taine) sunt <strong>scrise de noi</strong>. Scriem
+     module (pluginuri) WordPress, așa că, dacă parohia are nevoie de ceva ce nu se află acolo, se
+     poate adăuga: o pagină pentru cimitir, evidența botezurilor și a cununiilor, înscrierea la
+     cateheză, o colectă, un buletin parohial, site-ul în două limbi.</p>
+
+  <div class="butoane">
+    <a class="buton" href="../?ref=film">Umblați singur prin site</a>
+    <a class="buton alt" href="mailto:aisib@proton.me?subject=Site%20de%20parohie">Scrieți-ne ce vă trebuie</a>
+  </div>
+
+  <footer>
+    Candela Parohiei &middot; aisib@proton.me<br>
+    Parohia, preotul, fotografiile și pomelnicele din film sunt închipuite.
+  </footer>
+</div>
+</body>
+</html>
