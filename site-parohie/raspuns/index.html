@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Răspundeți în jumătate de minut · Candela Parohiei</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --fildes:#F4F0E8; --purpuriu:#8E0E22; --aur:#B08A42; --lapis:#162648;
+    --cerneala:#23201c; --sters:#5b5750;
+  }
+  html{font-size:18px}
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--fildes); color:var(--cerneala);
+    font:1.05rem/1.68 "Nunito Sans",system-ui,sans-serif;
+    background-image:linear-gradient(rgba(176,138,66,.07) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(176,138,66,.07) 1px,transparent 1px);
+    background-size:64px 64px;
+  }
+  .foaie{max-width:760px;margin:0 auto;padding:2.4rem 1.2rem 4rem}
+  h1{font-family:"EB Garamond",Georgia,serif;color:var(--purpuriu);
+     font-size:2.4rem;line-height:1.15;margin:0 0 .4rem;font-weight:600;letter-spacing:-.012em}
+  .sub{color:var(--lapis);font-size:1.12rem;margin:0 0 1.6rem}
+  .insigna{display:inline-block;border:1px solid var(--aur);color:var(--aur);
+    border-radius:999px;padding:.26rem .8rem;font-size:.74rem;
+    letter-spacing:.09em;text-transform:uppercase;font-weight:700;margin-bottom:1rem}
+  h2{font-family:"EB Garamond",Georgia,serif;color:var(--lapis);
+     font-size:1.5rem;margin:2.2rem 0 .6rem;font-weight:600}
+  a{color:var(--purpuriu)}
+  .romb{display:flex;align-items:center;gap:.6rem;margin:2rem 0;color:var(--aur)}
+  .romb::before,.romb::after{content:"";height:1px;background:var(--aur);flex:1;opacity:.5}
+  .romb span{font-size:.75rem}
+
+  .alegeri{display:grid;gap:.7rem;margin:.4rem 0 0}
+  .alegere{display:flex;gap:.85rem;align-items:flex-start;background:#fff;
+    border:1.5px solid rgba(22,38,72,.18);border-radius:10px;padding:.9rem 1rem;cursor:pointer}
+  .alegere:hover{border-color:var(--aur)}
+  .alegere input{margin:.35rem 0 0;width:1.15rem;height:1.15rem;accent-color:var(--purpuriu);flex:none}
+  .alegere b{display:block;color:var(--lapis);font-size:1.03rem;line-height:1.35}
+  .alegere small{display:block;color:var(--sters);font-size:.92rem;line-height:1.5;margin-top:.15rem}
+  .alegere:has(input:checked){border-color:var(--purpuriu);box-shadow:inset 3px 0 0 var(--purpuriu)}
+
+  .campuri{display:grid;gap:.8rem;margin:1.1rem 0 0}
+  label.c{display:block;font-size:.95rem;color:var(--lapis);font-weight:700;margin-bottom:.22rem}
+  input[type=text],input[type=email],textarea{
+    width:100%;font:inherit;font-size:1rem;padding:.62rem .7rem;
+    border:1.5px solid rgba(22,38,72,.25);border-radius:8px;background:#fff;color:var(--cerneala)}
+  textarea{min-height:5.2rem;resize:vertical}
+  input:focus,textarea:focus{outline:2px solid var(--aur);outline-offset:1px;border-color:var(--aur)}
+  .optional{font-weight:400;color:var(--sters);font-size:.88rem}
+
+  .butoane{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.5rem 0 .3rem;align-items:center}
+  .buton{display:inline-block;background:var(--purpuriu);color:#fff;text-decoration:none;border:0;
+    padding:.8rem 1.4rem;border-radius:8px;font:inherit;font-weight:700;font-size:1.02rem;cursor:pointer}
+  .buton[disabled]{opacity:.45;cursor:not-allowed}
+  .buton.alt{background:transparent;color:var(--lapis);border:1.5px solid var(--lapis)}
+  .spus{font-size:.95rem;color:var(--lapis);min-height:1.5rem;margin:.2rem 0 0}
+
+  .caseta{background:#fff;border:1.5px solid rgba(176,138,66,.45);border-radius:10px;
+    padding:1rem 1.1rem;margin:1.4rem 0}
+  .caseta p{margin:.3rem 0}
+  .marunt{color:var(--sters);font-size:.92rem}
+  footer{margin-top:2.6rem;color:var(--sters);font-size:.9rem;
+    border-top:1px solid rgba(176,138,66,.35);padding-top:1rem}
+  @media(max-width:620px){html{font-size:16.5px} h1{font-size:1.95rem} .foaie{padding-top:1.6rem}}
+</style>
+</head>
+<body>
+<div class="foaie">
+
+  <span class="insigna">Pentru părinții cărora le-am scris</span>
+  <h1>Spuneți-ne într-un rând ce v-ar folosi</h1>
+  <p class="sub">Bifați ce vă interesează, scrieți numele parohiei și atât. Nu cerem nimic altceva și nu costă nimic. Dacă nu doriți nimic, <a href="#nu" id="lnu">spuneți-ne și asta</a>, într-un clic.</p>
+
+  <form id="f" novalidate>
+
+    <div class="alegeri">
+      <label class="alegere">
+        <input type="checkbox" name="a" value="Caietul pentru copii (nu am apucat să-l descarc)" data-gc="caiet">
+        <span><b>Caietul pentru copii, gratuit</b>
+        <small>«Cine este adevăratul Moș Crăciun?», 36 de pagini, de tipărit pentru copiii parohiei. Vi-l trimitem din nou, dacă s-a pierdut linkul.</small></span>
+      </label>
+
+      <label class="alegere">
+        <input type="checkbox" name="a" value="Modulul gratuit de program al slujbelor, pentru site-ul pe care îl avem deja" data-gc="plugin">
+        <span><b>Modulul de program al slujbelor, pentru site-ul pe care îl aveți deja</b>
+        <small>Este gratuit și se instalează din WordPress, în catalogul oficial: <a href="https://wordpress.org/plugins/candela-parohiei-schedule/" target="_blank" rel="noopener" data-gc="plugin-link">Candela Parohiei – Orthodox Service Schedule</a>. Vă ajutăm la instalare, dacă doriți.</small></span>
+      </label>
+
+      <label class="alegere">
+        <input type="checkbox" name="a" value="O ofertă pentru site-ul parohiei" data-gc="oferta">
+        <span><b>O ofertă pentru site-ul parohiei</b>
+        <small>Vă spunem cât costă și cât durează, fără nicio obligație. Întâi vedeți site-ul gata, plătiți abia după. <a href="../film/" target="_blank" rel="noopener" data-gc="film">Filmul de patru minute</a> · <a href="../v07/" target="_blank" rel="noopener" data-gc="demo">site-ul demonstrativ</a></small></span>
+      </label>
+
+      <label class="alegere">
+        <input type="checkbox" name="a" value="Un modul (plugin) făcut pe nevoia parohiei noastre" data-gc="modul">
+        <span><b>Ceva făcut anume pentru parohia noastră</b>
+        <small>Scriem module WordPress: evidența botezurilor și a cununiilor, o pagină pentru cimitir, înscrierea la cateheză, un buletin parohial, site în două limbi. Spuneți-ne ce vă trebuie.</small></span>
+      </label>
+
+      <label class="alegere">
+        <input type="checkbox" name="a" value="Deocamdată doar o întrebare" data-gc="intrebare">
+        <span><b>Am doar o întrebare</b>
+        <small>Scrieți-o mai jos. Răspundem în cel mult două zile lucrătoare.</small></span>
+      </label>
+    </div>
+
+    <div class="campuri">
+      <div>
+        <label class="c" for="par">Parohia și hramul</label>
+        <input type="text" id="par" name="par" autocomplete="organization" placeholder="de pildă: Parohia Sfântul Ierarh Nicolae">
+      </div>
+      <div>
+        <label class="c" for="loc">Orașul și țara</label>
+        <input type="text" id="loc" name="loc" placeholder="de pildă: Siena, Italia">
+      </div>
+      <div>
+        <label class="c" for="mail">E-mailul la care să vă răspundem <span class="optional">(dacă nu trimiteți de pe el)</span></label>
+        <input type="email" id="mail" name="mail" autocomplete="email" placeholder="adresa dumneavoastră">
+      </div>
+      <div>
+        <label class="c" for="rand">Un rând de la dumneavoastră <span class="optional">(nu e obligatoriu)</span></label>
+        <textarea id="rand" name="rand" placeholder="Ce v-ar folosi cel mai mult în parohie?"></textarea>
+      </div>
+    </div>
+
+    <div class="butoane">
+      <button type="submit" class="buton" id="trimite">Trimiteți răspunsul</button>
+      <button type="button" class="buton alt" id="copiaza">Copiați textul</button>
+    </div>
+    <p class="spus" id="spus" role="status" aria-live="polite"></p>
+    <p class="marunt">Butonul deschide programul dumneavoastră de e-mail, cu mesajul deja scris: îl citiți și îl trimiteți singur. Nimic nu pleacă de aici fără voia dumneavoastră. Dacă pe telefon nu se deschide nimic, apăsați «Copiați textul» și trimiteți-l la <a href="mailto:aisib@proton.me">aisib@proton.me</a>.</p>
+
+  </form>
+
+  <div class="romb"><span>&#9670;</span></div>
+
+  <div class="caseta" id="nu">
+    <p><b>Dacă nu doriți nimic</b></p>
+    <p class="marunt">Nu ne supărăm deloc. Apăsați <a href="#" id="dezab">aici</a> și se deschide un mesaj gata scris, cu «Nu doresc mesaje»: vă scoatem din listă în aceeași zi și nu vă mai scriem niciodată. Dacă vreți doar să așteptați, scrieți «reveniți după Bobotează».</p>
+  </div>
+
+  <h2>Cine suntem</h2>
+  <p>Câțiva creștini ortodocși care fac site-uri și module pentru parohii. Modulul nostru pentru programul slujbelor este primit în catalogul oficial WordPress, unde îl poate vedea oricine: <a href="https://wordpress.org/plugins/candela-parohiei-schedule/" target="_blank" rel="noopener" data-gc="plugin-link-jos">wordpress.org/plugins/candela-parohiei-schedule</a>. Nu suntem o firmă de publicitate și nu vindem adrese nimănui.</p>
+  <p class="marunt">Adresa parohiei dumneavoastră a fost luată de pe pagina publică a eparhiei. O păstrăm doar pentru corespondența aceasta și o ștergem la cerere, în aceeași zi.</p>
+
+  <footer>
+    Candela Parohiei &middot; <a href="mailto:aisib@proton.me">aisib@proton.me</a><br>
+    <a href="/confidentialitate/">Confidențialitate</a> &middot; <a href="/termeni/">Termeni</a>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var f=document.getElementById('f'), spus=document.getElementById('spus');
+
+  function gc(p,titlu){
+    if(window.goatcounter && goatcounter.count){
+      goatcounter.count({path:'raspuns/'+p, title:titlu||p, event:true});
+    }
+  }
+
+  /* prefill din link: raspuns/?p=Parohia...&t=Siena,%20Italia */
+  var q=new URLSearchParams(location.search);
+  if(q.get('p')) document.getElementById('par').value=q.get('p');
+  if(q.get('t')) document.getElementById('loc').value=q.get('t');
+  var ref=q.get('ref')||'';
+
+  /* măsurăm ce bifează părintele, chiar dacă nu apucă să trimită mesajul */
+  f.querySelectorAll('input[name=a]').forEach(function(c){
+    c.addEventListener('change',function(){ if(c.checked) gc('bifat/'+c.dataset.gc); });
+  });
+  document.querySelectorAll('a[data-gc]').forEach(function(a){
+    a.addEventListener('click',function(){ gc('spre/'+a.dataset.gc); });
+  });
+
+  function v(id){ return (document.getElementById(id).value||'').trim(); }
+
+  function bifate(){
+    return Array.prototype.filter.call(f.querySelectorAll('input[name=a]'),function(c){return c.checked;});
+  }
+
+  function text(){
+    var r=[], b=bifate();
+    r.push('Bună ziua,');
+    r.push('');
+    r.push(b.length ? 'Aș dori:' : 'Vă scriu în legătură cu site-ul pentru parohie.');
+    b.forEach(function(c){ r.push('  - '+c.value); });
+    r.push('');
+    if(v('par')) r.push('Parohia: '+v('par'));
+    if(v('loc')) r.push('Orașul și țara: '+v('loc'));
+    if(v('mail')) r.push('E-mail: '+v('mail'));
+    if(v('rand')){ if(r[r.length-1]!=='') r.push(''); r.push(v('rand')); }
+    r.push('');
+    r.push('Cu binecuvântare,');
+    r.push('');
+    if(ref) r.push('['+ref+']');
+    return r.join('\n');
+  }
+
+  function subiect(){
+    var b=bifate();
+    if(!b.length) return 'Răspuns de la o parohie';
+    if(b.length===1) return 'Răspuns: '+b[0].value.split('(')[0].trim();
+    return 'Răspuns de la parohie ('+b.length+' lucruri)';
+  }
+
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var b=bifate();
+    if(!b.length && !v('rand')){
+      spus.textContent='Bifați întâi ceva, sau scrieți un rând în căsuța de jos.';
+      document.querySelector('.alegere').scrollIntoView({behavior:'smooth',block:'center'});
+      return;
+    }
+    gc('trimis/'+(b.map(function(c){return c.dataset.gc;}).join('+')||'doar-text'), subiect());
+    spus.textContent='Se deschide programul dumneavoastră de e-mail. Mesajul nu pleacă până nu apăsați «Trimite» acolo.';
+    location.href='mailto:aisib@proton.me?subject='+encodeURIComponent(subiect())+
+                  '&body='+encodeURIComponent(text());
+  });
+
+  document.getElementById('copiaza').addEventListener('click',function(){
+    var t='Către: aisib@proton.me\nSubiect: '+subiect()+'\n\n'+text();
+    function spune(){ spus.textContent='Textul este copiat. Lipiți-l într-un mesaj către aisib@proton.me.'; gc('copiat'); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(spune,function(){ spus.textContent='Nu am putut copia. Scrieți-ne direct la aisib@proton.me.'; });
+    } else {
+      var a=document.createElement('textarea'); a.value=t; document.body.appendChild(a);
+      a.select(); try{ document.execCommand('copy'); spune(); }catch(x){}
+      document.body.removeChild(a);
+    }
+  });
+
+  document.getElementById('dezab').addEventListener('click',function(e){
+    e.preventDefault();
+    gc('dezabonare');
+    var c=[];
+    if(v('par')) c.push('Parohia: '+v('par'));
+    if(v('loc')) c.push('Orașul și țara: '+v('loc'));
+    location.href='mailto:aisib@proton.me?subject='+encodeURIComponent('Nu doresc mesaje')+
+      '&body='+encodeURIComponent('Vă rog să nu îmi mai trimiteți mesaje.\n\n'+c.join('\n')+'\n');
+  });
+
+  document.getElementById('lnu').addEventListener('click',function(){ gc('spre/nu-doresc'); });
+})();
+</script>
+<script data-goatcounter="https://candelaparohiei.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
